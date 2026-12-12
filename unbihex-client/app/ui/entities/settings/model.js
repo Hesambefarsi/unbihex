@@ -31,7 +31,7 @@ export async function offerAppsReconnect(before, after) {
   const mode = (s) => s.android_apps_mode || "all";
   const changed = mode(before) !== mode(after) || (mode(after) !== "all" && apps(before) !== apps(after));
   if (!changed || !store.S.status.connected || store.S.platform !== "android") return;
-  if (!confirm("Выбор приложений применится при подключении. Переподключить VPN сейчас?")) return;
+  if (!confirm("The app selection applies when connecting. Reconnect the VPN now?")) return;
   try {
     await disconnect();
     await connect();

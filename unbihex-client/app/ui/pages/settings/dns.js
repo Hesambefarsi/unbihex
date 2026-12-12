@@ -1,7 +1,7 @@
 // "DNS" tab: the ready-made sets offered next to the two DNS fields.
 import { $ } from "../../shared/lib/index.js";
 
-// DNS sets the lists offer; a list shows the one the field holds, else "Свой".
+// DNS sets the lists offer; a list shows the one the field holds, else "Custom".
 const DNS_PRESETS = [["#dns-preset", "dns_upstream"], ["#dns-direct-preset", "dns_direct"]];
 const dnsKey = (v) => v.split(/[\s,;]+/).filter(Boolean).join(",").toLowerCase();
 
@@ -17,7 +17,7 @@ export function syncDnsPresets() {
 
 export function initDns() {
   for (const [preset, field] of DNS_PRESETS) {
-    // The list keeps the picked set; "Свой" leaves the field as it is.
+    // The list keeps the picked set; "Custom" leaves the field as it is.
     $(preset).addEventListener("change", (e) => {
       if (e.target.value) $("#settings-form")[field].value = e.target.value === "-" ? "" : e.target.value;
     });

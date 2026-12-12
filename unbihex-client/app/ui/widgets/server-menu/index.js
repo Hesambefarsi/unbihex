@@ -14,7 +14,7 @@ import { selectServer } from "../../features/select-server/index.js";
 import { openTemplateDialog } from "../../features/template-edit/index.js";
 import { serverMenuMarkup } from "./markup.js";
 
-const CERT_NAME_ERROR = "сертификат не для этого адреса";
+const CERT_NAME_ERROR = "certificate is not for this address";
 
 let menuServer = null;
 
@@ -28,10 +28,10 @@ export function openServerMenu(id) {
     .filter(Boolean)
     .join(" · ");
   $("#srv-reason").hidden = !s.unsupported;
-  $("#srv-reason").textContent = s.unsupported ? `Не поддерживается: ${s.unsupported}` : "";
+  $("#srv-reason").textContent = s.unsupported ? `Not supported: ${s.unsupported}` : "";
   $("#srv-select").hidden = !!s.unsupported || s.id === S.data.selected;
   $("#srv-fp").hidden = !hasFp(s);
-  $("#srv-fp").textContent = `Отпечаток TLS: ${s.fingerprint || "как в настройках"}…`;
+  $("#srv-fp").textContent = `TLS fingerprint: ${s.fingerprint || "as in settings"}…`;
   $("#srv-via").hidden = S.data.settings.max_chain === 1 || !!s.unsupported;
   $("#srv-trust").hidden = !s.can_trust || !!s.trusted_sha256;
   $("#srv-untrust").hidden = !s.trusted_sha256;
@@ -44,9 +44,9 @@ export function openServerMenu(id) {
     : [
         ...templates().map((t) => {
           const on = t.servers.includes(s.id);
-          return `<button type="button" class="btn" data-tpl-toggle="${t.id}" data-on="${on}">${on ? `✓ В шаблоне «${esc(t.name)}» — убрать` : `Добавить в шаблон «${esc(t.name)}»`}</button>`;
+          return `<button type="button" class="btn" data-tpl-toggle="${t.id}" data-on="${on}">${on ? `✓ In template “${esc(t.name)}” — remove` : `Add to template “${esc(t.name)}»`}</button>`;
         }),
-        '<button type="button" class="btn" data-tpl-new-with="1">Новый шаблон с этим сервером…</button>',
+        '<button type="button" class="btn" data-tpl-new-with="1">New template with this server…</button>',
       ].join("");
   $("#srv-del").hidden = !!s.subscription_id;
   $("#dlg-server").showModal();

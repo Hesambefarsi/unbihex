@@ -78,6 +78,6 @@ export const reportDirReset = () => invoke("report_dir_reset");
 export const exportLogs = () => invoke("export_logs");
 export const saveLogs = () => invoke("save_logs");
 
-// Updates (issue #54): the latest release compared with this build; "Обновить".
+// Updates (issue #54): the latest release compared with this build; "Refresh".
 export const checkUpdate = () => invoke("check_update");
 export const installUpdate = () => invoke("install_update");

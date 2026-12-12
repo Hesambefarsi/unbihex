@@ -29,7 +29,7 @@ export function mountSubscriptionEdit() {
   });
   $("#sub-delete").addEventListener("click", async () => {
     const sub = findSubscription(editingSub);
-    if (!sub || !confirm(`Удалить подписку «${sub.name}» и её серверы?`)) return;
+    if (!sub || !confirm(`Delete subscription “${sub.name}” and its servers?`)) return;
     try {
       await reported(removeSubscription(editingSub));
       $("#dlg-sub").close();

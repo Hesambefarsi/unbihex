@@ -1,4 +1,4 @@
-// "Серверы": toolbar (search, sort, ping) above the server list; the "⋯" menu.
+// "Servers": toolbar (search, sort, ping) above the server list; the "⋯" menu.
 import { $ } from "../../shared/lib/index.js";
 import { render, store } from "../../shared/model/index.js";
 import { pingAll, setPingMethod } from "../../features/ping/index.js";
@@ -21,7 +21,7 @@ export function initServers() {
   initServerList({ onMenu: openServerMenu });
   $("#server-search").addEventListener("input", () => render("servers"));
   $("#sort-btn").addEventListener("click", () => {
-    $("#sort-btn").textContent = toggleSortByPing() ? "По пингу" : "По порядку";
+    $("#sort-btn").textContent = toggleSortByPing() ? "By ping" : "In order";
     render("servers");
   });
   $("#ping-all").addEventListener("click", () => pingAll($("#ping-all")));

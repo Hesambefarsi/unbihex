@@ -14,5 +14,5 @@ export function autoOff(s) {
 
 // The menu item that excludes the server from the group without a template, or takes it back.
 export function autoTitle(s) {
-  return s.auto_excluded ? "Исключён из автовыбора — вернуть" : "В автовыборе — исключить";
+  return s.auto_excluded ? "Excluded from auto-select — restore" : "In auto-select — exclude";
 }

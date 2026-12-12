@@ -2,16 +2,16 @@ import { fmtAgo, fmtBytes, fmtDate } from "../../shared/lib/index.js";
 
 function expiryHtml(expire, now) {
   if (expire === 0) {
-    return '<div class="quota-row"><strong class="quota-status">Бессрочная подписка</strong></div>';
+    return '<div class="quota-row"><strong class="quota-status">Unlimited subscription</strong></div>';
   }
   const date = new Date(expire * 1000);
   if (!expire || expire < 0 || !Number.isFinite(date.getTime())) {
-    return '<div class="quota-row"><span>Дата окончания не указана</span></div>';
+    return '<div class="quota-row"><span>No expiry date specified</span></div>';
   }
   const expired = date <= now;
   const today = date.toDateString() === new Date(now).toDateString();
-  const status = expired ? "Срок истёк" : today ? "Истекает сегодня" : "Активна";
-  const dateLabel = expired ? "Дата окончания" : "Действует до";
+  const status = expired ? "Expired" : today ? "Expires today" : "Active";
+  const dateLabel = expired ? "Expiry date" : "Valid until";
   return `<div class="quota-row">
     <strong class="quota-status${expired ? " expired" : ""}">${status}</strong>
     <span>${dateLabel} <time datetime="${date.toISOString()}">${fmtDate(expire)}</time></span>
@@ -27,12 +27,12 @@ export function quotaHtml(sub, now = Date.now()) {
     if (i.total > 0) {
       const pct = Math.min(100, (used / i.total) * 100);
       html += `<div class="bar${pct > 90 ? " high" : ""}"><i style="width:${pct.toFixed(1)}%"></i></div>`;
-      html += `<div class="quota-row"><span>Израсходовано ${fmtBytes(used)} из ${fmtBytes(i.total)}</span><span>${pct.toFixed(0)}%</span></div>`;
+      html += `<div class="quota-row"><span>Used ${fmtBytes(used)} of ${fmtBytes(i.total)}</span><span>${pct.toFixed(0)}%</span></div>`;
     } else {
-      html += `<div class="quota-row"><span>Израсходовано ${fmtBytes(used)} · без ограничения трафика</span></div>`;
+      html += `<div class="quota-row"><span>Used ${fmtBytes(used)} · unlimited traffic</span></div>`;
     }
   }
-  if (sub.updated_at) html += `<div class="quota-row"><span>Обновлено ${fmtAgo(sub.updated_at)}</span></div>`;
+  if (sub.updated_at) html += `<div class="quota-row"><span>Updated ${fmtAgo(sub.updated_at)}</span></div>`;
   return html + "</div>";
 }
 

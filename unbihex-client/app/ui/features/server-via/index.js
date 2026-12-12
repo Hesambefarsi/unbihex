@@ -21,7 +21,7 @@ export function openViaDialog(id) {
   $("#via-server").textContent = s.name;
   const cands = viaCandidates(id);
   $("#via-select").innerHTML =
-    '<option value="">Напрямую (без цепочки)</option>' +
+    '<option value="">Direct (no chain)</option>' +
     cands.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
   $("#via-select").value = cands.some((c) => c.id === s.via) ? s.via : "";
   $("#dlg-via").showModal();

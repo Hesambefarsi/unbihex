@@ -1,4 +1,4 @@
-// "Главная": the power button, traffic, mode, routing, auto-select template, quota.
+// "Home": the power button, traffic, mode, routing, auto-select template, quota.
 // Its markup stays in index.html: it is on screen before the modules load.
 import { $, $$, esc, fmtBytes, fmtDuration } from "../../shared/lib/index.js";
 import { pingServers } from "../../shared/api/index.js";
@@ -81,7 +81,7 @@ export function renderHome() {
   // Connected: the server in use (with auto-select, the balancer's pick now) —
   // the same name as in the tray, the Android notification and the tile.
   const current = st.connected ? st.auto_server || (st.info && st.info.server_name) : null;
-  $("#chip-name").textContent = current || (sel ? sel.name : "не выбран");
+  $("#chip-name").textContent = current || (sel ? sel.name : "not selected");
   renderHomePing(current, st.connected && st.auto_server, sel, st.connected && !busy);
 
   // The server does not answer (backend detector): said, never fixed by itself.
@@ -89,30 +89,30 @@ export function renderHome() {
   $("#server-down").hidden = !down;
   const gw = st.geo_warnings || [];
   $("#geo-warn").hidden = !gw.length;
-  if (gw.length) $("#geo-warn-text").textContent = "Правила пресета не применены: базы правил неполные (Настройки → Базы правил)";
+  if (gw.length) $("#geo-warn-text").textContent = "Preset rules not applied: the rule databases are incomplete (Settings → Rule databases)";
   if (down) $("#server-down-text").textContent = serverDownText(down);
 
   if (busy) {
-    $("#status-text").textContent = st.connected ? "Отключение…" : "Подключение…";
+    $("#status-text").textContent = st.connected ? "Disconnecting…" : "Connecting…";
     $("#status-sub").textContent = "";
   } else if (st.connected) {
-    $("#status-text").textContent = "Подключено";
+    $("#status-text").textContent = "Connected";
     const info = st.info;
     const noLocalProxy = info.socks_port == null || info.http_port == null;
     const modeName = {
-      system_proxy: "системный прокси",
-      tun: noLocalProxy ? "TUN (локальный прокси недоступен: порт занят)" : "TUN",
-      proxy_only: info.http_port == null ? "прокси" : `прокси 127.0.0.1:${info.http_port}`,
+      system_proxy: "system proxy",
+      tun: noLocalProxy ? "TUN (local proxy unavailable: port in use)" : "TUN",
+      proxy_only: info.http_port == null ? "proxy" : `proxy 127.0.0.1:${info.http_port}`,
       vpn: "VPN",
-      mobile_proxy: `только прокси, порт ${info.socks_port}`,
+      mobile_proxy: `proxy only, port ${info.socks_port}`,
     }[info.mode] || info.mode;
-    const auto = st.auto_server ? " · автовыбор" : "";
+    const auto = st.auto_server ? " · auto-select" : "";
     $("#status-sub").textContent = `${modeName} · ${fmtDuration(Math.max(0, Math.floor(Date.now() / 1000 - info.since)))}${auto}`;
   } else {
-    $("#status-text").textContent = "Не подключено";
-    $("#status-sub").textContent = sel ? "Нажмите, чтобы подключиться" : "Добавьте подписку и выберите сервер";
+    $("#status-text").textContent = "Not connected";
+    $("#status-sub").textContent = sel ? "Tap to connect" : "Add a subscription and select a server";
   }
-  // Whether traffic gets through the server, apart from "Подключено" (#68).
+  // Whether traffic gets through the server, apart from "Connected" (#68).
   const reach = st.connected && !busy ? reachLine(st.reach, Math.floor(Date.now() / 1000)) : null;
   const reachEl = $("#status-reach");
   reachEl.hidden = !reach;
@@ -124,7 +124,7 @@ export function renderHome() {
   const live = st.connected && !busy ? autoLiveHtml(st.auto, Math.floor(Date.now() / 1000)) : "";
   $("#auto-live").hidden = !live;
   if (live) setHtml($("#auto-live-body"), live);
-  $("#power").setAttribute("aria-label", st.connected ? "Отключить" : "Подключить");
+  $("#power").setAttribute("aria-label", st.connected ? "Disconnect" : "Connect");
 
   const showStats = st.connected && !(st.info && st.info.external);
   $("#stats").hidden = !showStats;
@@ -134,8 +134,8 @@ export function renderHome() {
       const dt = (now - lastSample.t) / 1000;
       const up = Math.max(0, st.proxy_up - lastSample.up) / dt;
       const down = Math.max(0, st.proxy_down - lastSample.down) / dt;
-      $("#st-up").textContent = `${fmtBytes(up)}/с`;
-      $("#st-down").textContent = `${fmtBytes(down)}/с`;
+      $("#st-up").textContent = `${fmtBytes(up)}/s`;
+      $("#st-down").textContent = `${fmtBytes(down)}/s`;
     }
     lastSample = { t: now, up: st.proxy_up, down: st.proxy_down };
     $("#st-up-t").textContent = fmtBytes(st.proxy_up);
@@ -174,10 +174,10 @@ function renderHomeTemplate(set) {
   if (!on) return;
   const active = activeTemplate();
   // Redrawn every second by the poll: rebuilt only when the templates change.
-  fillSelect($("#home-template"), [["", "Все серверы"], ...templates().map((t) => [t.id, t.name])], active ? active.id : "");
+  fillSelect($("#home-template"), [["", "All servers"], ...templates().map((t) => [t.id, t.name])], active ? active.id : "");
   $("#template-hint").textContent = active
-    ? "Автовыбор переключается только по серверам этого шаблона."
-    : "Подписка выбранного сервера, кроме исключённых серверов.";
+    ? "Auto-select switches only among this template’s servers."
+    : "The subscription of the selected server, excluding excluded servers.";
 }
 
 export function initHome() {
@@ -196,7 +196,7 @@ export function initHome() {
       if (store.S.data.settings.routing !== b.dataset.routing) updateSettings({ routing: b.dataset.routing });
     }),
   );
-  // Saved at once, as on the "Автовыбор" tab; a running group is rebuilt.
+  // Saved at once, as on the "Auto-select" tab; a running group is rebuilt.
   $("#home-template").addEventListener("change", (e) => {
     const id = e.target.value || null;
     if ((store.S.data.settings.auto_template || null) !== id) updateSettings({ auto_template: id });

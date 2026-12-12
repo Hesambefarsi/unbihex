@@ -457,7 +457,7 @@ fn start(
             args,
         } = super::mobile_start(&owner.client).map_err(|e| e.to_string())?;
         if !current(env, &service, generation)? {
-            return Err("запуск VPN отменён".into());
+            return Err("VPN start cancelled".into());
         }
         let json = env
             .new_string(serde_json::to_string(&args).map_err(|e| e.to_string())?)
@@ -512,7 +512,7 @@ fn start(
         if !current(env, &service, generation).unwrap_or(false) {
             *owner.service.lock() = None;
             owner.client.disconnect().await;
-            return Err("запуск VPN отменён".into());
+            return Err("VPN start cancelled".into());
         }
         activate(generation as u64, signal.into());
         notify(owner);

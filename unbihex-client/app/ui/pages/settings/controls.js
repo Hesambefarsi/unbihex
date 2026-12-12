@@ -1,4 +1,4 @@
-// Small controls of the "Общие", "Подключение", "TLS" and "Приложения" tabs.
+// Small controls of the "General", "Connection", "TLS" and "Apps" tabs.
 import { $ } from "../../shared/lib/index.js";
 import { store } from "../../shared/model/index.js";
 import { copyText, toast } from "../../shared/ui/index.js";
@@ -8,7 +8,7 @@ import { checkSettingsDirty } from "./dirty.js";
 
 export function appsCount() {
   const n = (store.S.data.settings.android_apps || []).length;
-  $("#apps-count").textContent = n ? `выбрано: ${n}` : "ничего не выбрано";
+  $("#apps-count").textContent = n ? `selected: ${n}` : "nothing selected";
 }
 
 export function initControls() {
@@ -26,17 +26,17 @@ export function initControls() {
   };
   f.allow_lan.addEventListener("change", lanAuth);
   f.android_proxy_auth.addEventListener("change", lanAuth);
-  // The ranges are the user's own only with "Своя".
+  // The ranges are the user's own only with "Custom".
   f.fragment_preset.addEventListener("change", (e) => {
     $("#fragment-custom").hidden = e.target.value !== "custom";
   });
   $("#lan-copy").addEventListener("click", () => {
-    copyText(`Логин: ${f.lan_username.value}\nПароль: ${f.lan_password.value}`);
+    copyText(`Login: ${f.lan_username.value}\\nPassword: ${f.lan_password.value}`);
   });
   $("#lan-new-password").addEventListener("click", () => {
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     $("#settings-form").lan_password.value = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
     checkSettingsDirty();
-    toast("Новый пароль начнёт действовать после сохранения");
+    toast("The new password takes effect after saving");
   });
 }

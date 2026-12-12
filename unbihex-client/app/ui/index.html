@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,18 +8,18 @@
 </head>
 <body>
   <div class="app">
-    <nav class="nav" aria-label="Разделы">
+    <nav class="nav" aria-label="Sections">
       <div class="brand">
         <!-- icon.svg: the app icon, written by src-tauri/icons/source/make-icon.py -->
         <img src="icon.svg" class="logo" alt="" />
         <span>Unbihex</span>
       </div>
-      <button class="nav-btn active" data-view="home"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>Главная</span></button>
-      <button class="nav-btn" data-view="servers"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><span>Серверы</span></button>
-      <button class="nav-btn" data-view="chains"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Цепочки</span></button>
-      <button class="nav-btn" data-view="subs"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg><span>Подписки</span></button>
-      <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Настройки</span></button>
-      <button class="nav-btn" data-view="logs"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Журнал</span></button>
+      <button class="nav-btn active" data-view="home"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>Home</span></button>
+      <button class="nav-btn" data-view="servers"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><span>Servers</span></button>
+      <button class="nav-btn" data-view="chains"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Chains</span></button>
+      <button class="nav-btn" data-view="subs"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg><span>Subscriptions</span></button>
+      <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+      <button class="nav-btn" data-view="logs"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Log</span></button>
     </nav>
 
     <main class="main">
@@ -27,70 +27,70 @@
       <section class="view active" id="view-home">
         <div class="home">
           <div class="connect-card" id="connect-card" data-state="off">
-            <button class="power" id="power" aria-label="Подключить">
+            <button class="power" id="power" aria-label="Connect">
               <svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
             </button>
-            <div class="status-text" id="status-text">Не подключено</div>
-            <div class="status-sub" id="status-sub">Нажмите, чтобы подключиться</div>
+            <div class="status-text" id="status-text">Not connected</div>
+            <div class="status-sub" id="status-sub">Tap to connect</div>
             <div class="status-reach" id="status-reach" hidden></div>
-            <div class="wl-badge" id="wl-badge" hidden>Белые списки</div>
+            <div class="wl-badge" id="wl-badge" hidden>Whitelists</div>
             <button class="server-chip" id="server-chip" data-goto="servers">
-              <span class="chip-label">Сервер</span>
-              <span class="chip-name" id="chip-name">не выбран</span>
+              <span class="chip-label">Server</span>
+              <span class="chip-name" id="chip-name">not selected</span>
               <svg viewBox="0 0 24 24" class="chev"><path d="M9 6l6 6-6 6"/></svg>
             </button>
-            <button class="chip-ping" id="chip-ping" hidden title="Измерить пинг"></button>
+            <button class="chip-ping" id="chip-ping" hidden title="Measure ping"></button>
             <div class="warn" id="server-down" hidden>
               <span id="server-down-text"></span>
               <span class="warn-actions">
-                <button class="btn small" id="down-change" data-goto="servers">Сменить сервер</button>
-                <button class="btn small" id="down-ping">Проверить пинг</button>
+                <button class="btn small" id="down-change" data-goto="servers">Change server</button>
+                <button class="btn small" id="down-ping">Check ping</button>
               </span>
             </div>
             <details class="auto-live" id="auto-live" hidden>
-              <summary>Автовыбор сейчас</summary>
+              <summary>Auto-select now</summary>
               <div id="auto-live-body"></div>
             </details>
             <div class="warn" id="geo-warn" hidden><span id="geo-warn-text"></span></div>
             <div class="stats" id="stats" hidden>
-              <div class="stat"><span class="stat-k">↑ отдача</span><span class="stat-v" id="st-up">0 Б/с</span><span class="stat-t" id="st-up-t">0 Б</span></div>
-              <div class="stat"><span class="stat-k">↓ загрузка</span><span class="stat-v" id="st-down">0 Б/с</span><span class="stat-t" id="st-down-t">0 Б</span></div>
-              <div class="stat"><span class="stat-k">напрямую</span><span class="stat-v" id="st-direct">0 Б</span><span class="stat-t">мимо VPN</span></div>
+              <div class="stat"><span class="stat-k">↑ upload</span><span class="stat-v" id="st-up">0 B/s</span><span class="stat-t" id="st-up-t">0 B</span></div>
+              <div class="stat"><span class="stat-k">↓ download</span><span class="stat-v" id="st-down">0 B/s</span><span class="stat-t" id="st-down-t">0 B</span></div>
+              <div class="stat"><span class="stat-k">direct</span><span class="stat-v" id="st-direct">0 B</span><span class="stat-t">bypassing VPN</span></div>
             </div>
           </div>
 
           <div class="panel" id="mode-panel">
-            <div class="panel-title">Как пускать трафик</div>
+            <div class="panel-title">How to route traffic</div>
             <div class="segmented" id="mode-seg" role="radiogroup">
-              <button data-mode="system_proxy">Системный прокси</button>
-              <button data-mode="tun">TUN — весь трафик</button>
-              <button data-mode="proxy_only">Только порт</button>
+              <button data-mode="system_proxy">System proxy</button>
+              <button data-mode="tun">TUN — all traffic</button>
+              <button data-mode="proxy_only">Port only</button>
             </div>
             <p class="hint" id="mode-hint"></p>
             <div class="warn" id="admin-warn" hidden>
-              Для режима TUN нужны права администратора.
-              <button class="btn small" id="relaunch-admin">Перезапустить от администратора</button>
+              TUN mode requires administrator rights.
+              <button class="btn small" id="relaunch-admin">Restart as administrator</button>
             </div>
             <div class="hint" id="store-apps" hidden>
-              Приложения из Microsoft Store (WhatsApp, Почта, Xbox и другие) Windows не пускает к системному прокси.
-              <button class="btn small" id="store-allow">Разрешить им прокси</button>
-              <button class="btn small" id="store-undo">Отменить</button>
+              Windows does not let Microsoft Store apps (WhatsApp, Mail, Xbox and others) use the system proxy.
+              <button class="btn small" id="store-allow">Allow them to use the proxy</button>
+              <button class="btn small" id="store-undo">Revoke</button>
             </div>
           </div>
 
           <div class="panel">
-            <div class="panel-title">Маршрутизация</div>
+            <div class="panel-title">Routing</div>
             <div class="segmented" id="routing-seg" role="radiogroup">
-              <button data-routing="global">Всё через VPN</button>
-              <button data-routing="bypass_ru">Россия напрямую</button>
-              <button data-routing="only_listed">Только выбранные сайты</button>
-              <button data-routing="blocked_only">Только заблокированные</button>
+              <button data-routing="global">Everything through VPN</button>
+              <button data-routing="bypass_ru">Russia direct</button>
+              <button data-routing="only_listed">Selected sites only</button>
+              <button data-routing="blocked_only">Blocked only</button>
             </div>
             <p class="hint" id="routing-hint"></p>
           </div>
 
           <div class="panel" id="template-panel" hidden>
-            <label class="panel-title" for="home-template">Серверы автовыбора</label>
+            <label class="panel-title" for="home-template">Auto-select servers</label>
             <select id="home-template"></select>
             <p class="hint" id="template-hint"></p>
           </div>

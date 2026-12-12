@@ -1,16 +1,16 @@
 // Диалог «Через сервер…» одного сервера (цепочка).
 export const viaDialogMarkup = `<dialog id="dlg-via">
     <form method="dialog" class="dlg">
-      <h2>Через сервер</h2>
+      <h2>Via server</h2>
       <p class="hint" id="via-server"></p>
-      <label>Подключаться
+      <label>Connect through
         <select id="via-select"></select>
       </label>
-      <p class="hint">Подключение к этому серверу пойдёт через выбранный: выбранный сервер увидит только адрес этого сервера, сайты увидят этот сервер. Применится при следующем подключении.</p>
+      <p class="hint">The connection to this server will go through the selected one: the selected server will see only this server’s address, and websites will see this server. Applies on the next connection.</p>
       <div class="dlg-actions">
         <span class="spacer"></span>
-        <button value="cancel" class="btn">Отмена</button>
-        <button type="button" class="btn primary" id="via-save">Сохранить</button>
+        <button value="cancel" class="btn">Cancel</button>
+        <button type="button" class="btn primary" id="via-save">Save</button>
       </div>
     </form>
   </dialog>`;

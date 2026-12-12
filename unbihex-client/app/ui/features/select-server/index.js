@@ -9,7 +9,7 @@ export async function selectServer(id) {
   const s = findServer(id);
   if (!s) return;
   if (s.unsupported) {
-    toast(`Этот сервер не поддерживается ядром: ${s.unsupported}`);
+    toast(`This server is not supported by the core: ${s.unsupported}`);
     return;
   }
   const reconnect = S.status.connected && S.status.info && S.status.info.server_id !== id;
@@ -18,7 +18,7 @@ export async function selectServer(id) {
   render();
   try {
     await selectOnBackend(id);
-    if (reconnect) toast(`Переподключено: ${s.name}`, "ok");
+    if (reconnect) toast(`Reconnected: ${s.name}`, "ok");
   } catch (e) {
     toast(String(e), "error");
   } finally {

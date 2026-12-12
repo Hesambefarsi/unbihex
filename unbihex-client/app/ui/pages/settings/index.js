@@ -1,4 +1,4 @@
-// "Настройки": tabs, the settings form with the save bar, "О программе".
+// "Settings": tabs, the settings form with the save bar, "About".
 import { $ } from "../../shared/lib/index.js";
 import { bindInfoButtons, toast } from "../../shared/ui/index.js";
 import { applySettings, probeSettingsProblem } from "../../entities/settings/index.js";
@@ -58,7 +58,7 @@ export function initSettings() {
       return;
     }
     confirmWeakPatch(settings).then((ok) => {
-      if (ok) applySettings(settings, "Настройки сохранены", true);
+      if (ok) applySettings(settings, "Settings saved", true);
     });
   });
   form.addEventListener("input", checkSettingsDirty);
@@ -66,7 +66,7 @@ export function initSettings() {
   initSaveBar({
     onCancel: () => {
       fillSettings();
-      toast("Изменения отменены");
+      toast("Changes discarded");
     },
   });
   initControls();

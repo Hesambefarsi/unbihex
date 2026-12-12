@@ -1,4 +1,4 @@
-// "Проверка связи" (the "Подключение" tab): the address server tests and the
+// "Connectivity check" (the "Connection" tab): the address server tests and the
 // auto-select checks request, a ready choice or the user's own, and a fallback.
 import { $ } from "../../shared/lib/index.js";
 import { CUSTOM_PROBE, probeChoice } from "../../entities/settings/index.js";

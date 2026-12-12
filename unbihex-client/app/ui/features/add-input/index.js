@@ -1,4 +1,4 @@
-// "Добавить": a subscription link, server links or a config file of another client.
+// "Add": a subscription link, server links or a config file of another client.
 import { addInput, qrDecode, scanQr } from "../../shared/api/index.js";
 import { $, emit, onDataClick } from "../../shared/lib/index.js";
 import { refresh, store } from "../../shared/model/index.js";
@@ -22,7 +22,7 @@ export function mountAddInput() {
     try {
       $("#add-text").value = await navigator.clipboard.readText();
     } catch {
-      toast("Буфер обмена недоступен — вставьте вручную (Ctrl+V)");
+      toast("Clipboard unavailable — paste manually (Ctrl+V)");
     }
   });
   // A config file from another client (Xray / sing-box JSON) or a list of links.
@@ -32,20 +32,20 @@ export function mountAddInput() {
     e.target.value = "";
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      toast("Файл больше 5 МБ — это не похоже на конфиг", "error");
+      toast("File is larger than 5 MB — it does not look like a config", "error");
       return;
     }
     try {
       $("#add-text").value = await file.text();
     } catch (err) {
-      toast(`Не удалось прочитать файл: ${err}`, "error");
+      toast(`Could not read the file: ${err}`, "error");
     }
   });
   $("#add-submit").addEventListener("click", submit);
   mountQrInput();
 }
 
-// QR codes (issue #85): their text goes into the field, "Добавить" adds it as usual.
+// QR codes (issue #85): their text goes into the field, "Add" adds it as usual.
 function mountQrInput() {
   const append = (text) => {
     const area = $("#add-text");
@@ -78,21 +78,21 @@ async function submit() {
   if (!text) return;
   const btn = $("#add-submit");
   btn.disabled = true;
-  btn.textContent = "Загрузка…";
+  btn.textContent = "Loading…";
   try {
     const r = await addInput(text);
     $("#dlg-add").close();
     const parts = [];
-    if (r.subscriptions) parts.push(`подписок: ${r.subscriptions}`);
-    if (r.servers) parts.push(`серверов: ${r.servers}`);
-    toast(`Добавлено ${parts.join(", ") || "0"}`, "ok");
+    if (r.subscriptions) parts.push(`subscriptions: ${r.subscriptions}`);
+    if (r.servers) parts.push(`servers: ${r.servers}`);
+    toast(`Added ${parts.join(", ") || "0"}`, "ok");
     if (r.errors.length) toast(r.errors.join("; "), "error");
     emit("navigate", "servers");
   } catch (e) {
     toast(String(e), "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Добавить";
+    btn.textContent = "Add";
     refresh();
   }
 }
@@ -100,12 +100,12 @@ async function submit() {
 // A picture's QR codes, one text per line.
 async function readQrFromFile(file) {
   if (file.size > 8 * 1024 * 1024) {
-    throw new Error("Картинка больше 8 МБ");
+    throw new Error("Image is larger than 8 MB");
   }
   const reader = new FileReader();
   const dataUrl = await new Promise((resolve, reject) => {
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("Не удалось прочитать картинку"));
+    reader.onerror = () => reject(new Error("Could not read the image"));
     reader.readAsDataURL(file);
   });
 

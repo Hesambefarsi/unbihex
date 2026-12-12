@@ -1,4 +1,4 @@
-// "Режим разработчика" in the "Общие" tab: shown only with the mode on, with the
+// "Developer mode" in the "General" tab: shown only with the mode on, with the
 // report folder (both change outside the form, so they follow every render).
 import { $ } from "../../shared/lib/index.js";
 import { store } from "../../shared/model/index.js";
@@ -10,11 +10,11 @@ export function renderDevSettings() {
   const s = S.data.settings;
   $("#dev-settings").hidden = !s.dev_mode;
   renderAdvancedTab();
-  // The "Расширенные" tab goes with the mode: leave it when the mode is off.
+  // The "Advanced" tab goes with the mode: leave it when the mode is off.
   if (!s.dev_mode && currentSettingsTab() === "advanced") showSettingsTab("general");
   const sep = S.platform === "windows" ? "\\" : "/";
   $("#report-dir").textContent = s.report_dir
-    ? `Отчёты пишутся в: ${s.report_dir}`
-    : `Отчёты пишутся в папку приложения: ${S.data_dir}${sep}reports`;
+    ? `Reports are written to: ${s.report_dir}`
+    : `Reports are written to the app folder: ${S.data_dir}${sep}reports`;
   $("#report-dir-reset").hidden = !s.report_dir;
 }

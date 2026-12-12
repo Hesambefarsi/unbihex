@@ -1,4 +1,4 @@
-// "Реклама" tab: the lists the client offers, own lists, download status.
+// "Ads" tab: the lists the client offers, own lists, download status.
 import { $, fmtAgo } from "../../shared/lib/index.js";
 import { store } from "../../shared/model/index.js";
 import { updateAdblock } from "../../features/lists-update/index.js";
@@ -35,9 +35,9 @@ export function renderAdblock() {
   if (!el || !store.S) return;
   const a = store.S.data.adblock;
   el.textContent = a.updated_at
-    ? `Обновлено ${fmtAgo(a.updated_at)}: доменов ${a.domains.toLocaleString("ru-RU")}`
-    : "Не скачаны.";
-  if (a.last_error) el.textContent += ` · ошибка: ${a.last_error}`;
+    ? `Updated ${fmtAgo(a.updated_at)}: domains ${a.domains.toLocaleString("en-GB")}`
+    : "Not downloaded.";
+  if (a.last_error) el.textContent += ` · error: ${a.last_error}`;
 }
 
 export function initAdblock() {

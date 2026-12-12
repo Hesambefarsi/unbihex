@@ -1,5 +1,5 @@
-// "Журнал": the engine log, refreshed every second while open; in developer
-// mode also "Соединения" — the connection journal.
+// "Log": the engine log, refreshed every second while open; in developer
+// mode also "Connections" — the connection journal.
 import { clearLogs, getLogs } from "../../shared/api/index.js";
 import { $, $$, loadString, saveString } from "../../shared/lib/index.js";
 import { store } from "../../shared/model/index.js";
@@ -22,7 +22,7 @@ async function loadPlain() {
   const lines = await getLogs();
   const el = $("#logs");
   const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
-  const text = lines.join("\n") || "Пока пусто.";
+  const text = lines.join("\n") || "Empty for now.";
   // Refreshed every second: an unchanged log keeps the reader's selection.
   if (el.textContent === text) return;
   el.textContent = text;

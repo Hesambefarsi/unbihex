@@ -20,12 +20,12 @@ export function chainList(servers) {
       for (let c = last, n = 0; c && n < 8; c = c.via && byId.get(c.via), n++) {
         hops.unshift(c);
         if (c.via && !byId.has(c.via)) {
-          hops.unshift({ name: "удалён" });
-          error = error || "первый сервер удалён";
+          hops.unshift({ name: "removed" });
+          error = error || "first server removed";
         }
         if (c.unsupported) error = error || c.unsupported;
       }
-      if (!error && hops.some((h) => h.chain_error)) error = "цепочка недоступна";
+      if (!error && hops.some((h) => h.chain_error)) error = "chain unavailable";
       return { id: last.id, hops: hops.map((h) => h.name), mid: hops.length === 3 ? hops[1].id : null, first: hops[0].id, error };
     });
 }
@@ -33,15 +33,15 @@ export function chainList(servers) {
 // Ids in order first, [mid], last -> an error text or null. A first server that already
 // goes through another one is refused: the chain would silently get longer.
 export function checkChain({ first, mid, last }, servers = []) {
-  if (!first || !last) return "Выберите первый и последний сервер";
+  if (!first || !last) return "Select the first and last server";
   const ids = [first, mid, last].filter(Boolean);
-  if (new Set(ids).size !== ids.length) return "Один и тот же сервер нельзя выбрать дважды";
+  if (new Set(ids).size !== ids.length) return "The same server cannot be selected twice";
   const get = (id) => servers.find((s) => s.id === id);
-  if (get(first)?.via) return "Первый сервер уже идёт через другой сервер";
+  if (get(first)?.via) return "The first server already goes through another server";
   // Nothing is rebuilt on its own: a server of another chain is refused, not moved.
   const used = (id) => servers.some((s) => s.via === id);
-  if (mid && (get(mid)?.via || used(mid))) return "Промежуточный сервер уже входит в другую цепочку";
-  if (get(last)?.via || used(last)) return "Последний сервер уже входит в другую цепочку";
+  if (mid && (get(mid)?.via || used(mid))) return "Intermediate server is already part of another chain";
+  if (get(last)?.via || used(last)) return "The last server is already part of another chain";
   return null;
 }
 
@@ -78,13 +78,13 @@ export function stepHops(step, sel, own) {
 // A delay result as a short text and a colour class, like `pingHtml`.
 export function pingView(r) {
   if (!r) return { text: "", cls: "" };
-  if (r.ms != null) return { text: `${r.ms} мс`, cls: r.ms < 300 ? "good" : r.ms < 800 ? "mid" : "bad" };
-  const e = r.error || "ошибка";
+  if (r.ms != null) return { text: `${r.ms} ms`, cls: r.ms < 300 ? "good" : r.ms < 800 ? "mid" : "bad" };
+  const e = r.error || "error";
   return { text: e.length > 40 ? `${e.slice(0, 38)}…` : e, cls: "bad", title: e };
 }
 
 // The text of a select option once its delay is known.
 export const optionLabel = (name, r) => {
   if (!r) return name;
-  return `${name} — ${r.ms != null ? `${r.ms} мс` : "ошибка"}`;
+  return `${name} — ${r.ms != null ? `${r.ms} ms` : "error"}`;
 };

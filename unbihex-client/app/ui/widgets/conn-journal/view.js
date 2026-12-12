@@ -9,13 +9,13 @@ const time = (ms) => {
   return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
 };
 
-const dur = (ms) => (ms === null || ms === undefined ? "" : ms < 1000 ? `${ms} мс` : `${(ms / 1000).toFixed(1)} с`);
+const dur = (ms) => (ms === null || ms === undefined ? "" : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
 
 // From the card straight to a routing rule (#69).
 const RULE_ACTIONS = [
-  ["proxy", "Всегда через VPN"],
-  ["direct", "Всегда напрямую"],
-  ["block", "Блокировать"],
+  ["proxy", "Always through VPN"],
+  ["direct", "Always direct"],
+  ["block", "Block"],
 ];
 
 function details(d) {
@@ -36,7 +36,7 @@ export function rowsHtml(rows, open, live, now) {
     .map((row) => {
       const d = describe(row);
       const pending = d.routeKind === "pending";
-      const ms = pending && live ? `идёт ${dur(Math.max(0, now - d.ts))}` : dur(d.ms);
+      const ms = pending && live ? `active ${dur(Math.max(0, now - d.ts))}` : dur(d.ms);
       const bytes = d.up === null ? "" : `${fmtBytes(d.up)} / ${fmtBytes(d.down)}`;
       const cls = ["j-row", d.error ? "j-err" : "", `j-${d.routeKind}`].filter(Boolean).join(" ");
       const html = `<tr class="${cls}" data-jrow="${esc(row.key)}">

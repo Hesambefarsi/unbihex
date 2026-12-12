@@ -61,13 +61,13 @@ object NativeVpn {
  *
  * With the notification on, the service runs in the foreground: Android then keeps
  * the app process (and the engine in it) alive when the app is swiped away. The
- * notification's "Отключить" stops the VPN without opening the app. A start from the
+ * notification's "Disconnect" stops the VPN without opening the app. A start from the
  * quick settings tile ([ACTION_TILE_START]) is always a foreground start until it
  * connects; then the notification setting applies as for the app.
  *
  * Every start has a generation ([VpnLifecycle]): stops, revokes and late answers act
  * only on their own session. Every start also hands the engine the read end of a
- * pipe whose write end lives here; closing it on stop, revoke or "Отключить" is how
+ * pipe whose write end lives here; closing it on stop, revoke or "Disconnect" is how
  * the engine learns that the VPN is gone, also while the app has no window.
  */
 class UnbihexVpnService : VpnService() {
@@ -130,7 +130,7 @@ class UnbihexVpnService : VpnService() {
                 current?.closeTunLocked()
                 old
             }
-            callback?.invoke(null, null, stopped, "Запуск VPN отменён")
+            callback?.invoke(null, null, stopped, "VPN start cancelled")
             refresh(context)
             worker.execute {
                 try {
@@ -152,7 +152,7 @@ class UnbihexVpnService : VpnService() {
             return success
         }
     }
-    /** The server named in the "VPN включён" notification; null while it is not shown. */
+    /** The server named in the "VPN on" notification; null while it is not shown. */
     private var shownServer: String? = null
     private var shownDetails: String = ""
     /** The last server in use seen by [followServer], to refresh the tile on a change. */
@@ -262,8 +262,8 @@ class UnbihexVpnService : VpnService() {
         applyApps(builder, appsMode, apps)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setMetered(false)
         synchronized(lock) {
-            check(lifecycle.isConnecting(value)) { "запуск VPN отменён" }
-            val pfd = builder.establish() ?: throw IllegalStateException("система не создала VPN-интерфейс")
+            check(lifecycle.isConnecting(value)) { "VPN start cancelled" }
+            val pfd = builder.establish() ?: throw IllegalStateException("the system did not create a VPN interface")
             var pipe: Array<ParcelFileDescriptor>? = null
             var duplicate: ParcelFileDescriptor? = null
             try {
@@ -313,7 +313,7 @@ class UnbihexVpnService : VpnService() {
             } catch (e: Exception) {
                 Log.e(TAG, "foreground service refused", e)
                 if (cancel(this, value)) {
-                    showFailure("Не удалось запустить VPN")
+                    showFailure("Could not start VPN")
                     stopSelf(startId)
                 }
                 return START_NOT_STICKY
@@ -327,7 +327,7 @@ class UnbihexVpnService : VpnService() {
             }
         }
         if (!accepted) {
-            callback?.invoke(null, null, value, "Запуск VPN отменён")
+            callback?.invoke(null, null, value, "VPN start cancelled")
             synchronized(lock) {
                 if (lifecycle.state == "disconnected") {
                     stopForegroundCompat()
@@ -363,7 +363,7 @@ class UnbihexVpnService : VpnService() {
                         }
                     } else if (cancel(this, value)) {
                         Log.e(TAG, "VPN start failed: $error")
-                        showFailure("Не удалось подключить VPN: $error")
+                        showFailure("Could not connect VPN: $error")
                         stopSelf(startId)
                     }
                 }
@@ -381,7 +381,7 @@ class UnbihexVpnService : VpnService() {
                     intent.getStringArrayExtra(EXTRA_APPS)?.toList() ?: emptyList()
                 )
                 synchronized(lock) {
-                    check(lifecycle.isConnecting(value)) { "запуск VPN отменён" }
+                    check(lifecycle.isConnecting(value)) { "VPN start cancelled" }
                     if (intent.getBooleanExtra(EXTRA_NOTIFICATION, true)) {
                         // Without the foreground the VPN still works, only Android may
                         // unload the process sooner: not a reason to fail the start.
@@ -394,7 +394,7 @@ class UnbihexVpnService : VpnService() {
                         stopForegroundCompat()
                     }
                 }
-                if (callback == null) throw IllegalStateException("нет обработчика запуска VPN")
+                if (callback == null) throw IllegalStateException("no VPN start handler")
                 // Before the engine starts, so its first connections get app names.
                 try {
                     NativeVpn.attach(applicationInfo.dataDir, this)
@@ -452,7 +452,7 @@ class UnbihexVpnService : VpnService() {
         val nm = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(CHANNEL_ID, "VPN", NotificationManager.IMPORTANCE_LOW)
-            channel.description = "Показывается, пока работает VPN"
+            channel.description = "Shown while the VPN is running"
             channel.setShowBadge(false)
             nm.createNotificationChannel(channel)
         }
@@ -472,13 +472,13 @@ class UnbihexVpnService : VpnService() {
         }
         builder
             .setSmallIcon(R.drawable.ic_unbihex_vpn)
-            .setContentTitle(if (connecting) "Подключение" else "VPN включён")
+            .setContentTitle(if (connecting) "Connecting" else "VPN on")
             .setContentText(if (server.isEmpty()) "Unbihex" else server)
             .setSubText(details.ifEmpty { null })
             .setOngoing(true)
             .setShowWhen(false)
             .setCategory(Notification.CATEGORY_SERVICE)
-            .addAction(Notification.Action.Builder(null, "Отключить", stop).build())
+            .addAction(Notification.Action.Builder(null, "Disconnect", stop).build())
         if (open != null) {
             builder.setContentIntent(open)
         }

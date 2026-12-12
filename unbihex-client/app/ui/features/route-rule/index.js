@@ -1,5 +1,5 @@
 // Routing rules from the connection journal (issue #69): a domain or IP goes to
-// one of the lists "через VPN", "напрямую" or "блок" and out of the other two.
+// one of the lists "via VPN", "direct" or "block" and out of the other two.
 import { $ } from "../../shared/lib/index.js";
 import { mountDialog, toast } from "../../shared/ui/index.js";
 import { saveSettings } from "../../shared/api/index.js";
@@ -54,18 +54,18 @@ export function mountRouteRuleDialog() {
     const dialogHtml = `
         <dialog id="dlg-route-rule">
             <div class="dlg">
-                <h2>Правило маршрутизации</h2>
-                <label><span class="lbl">Домен или IP</span><input id="rr-value" type="text" spellcheck="false"></label>
-                <label><span class="lbl">Куда</span><select id="rr-kind">
-                    <option value="proxy">Всегда через VPN</option>
-                    <option value="direct">Всегда напрямую</option>
-                    <option value="block">Блокировать</option>
+                <h2>Routing rule</h2>
+                <label><span class="lbl">Domain or IP</span><input id="rr-value" type="text" spellcheck="false"></label>
+                <label><span class="lbl">Where to</span><select id="rr-kind">
+                    <option value="proxy">Always through VPN</option>
+                    <option value="direct">Always direct</option>
+                    <option value="block">Block</option>
                 </select></label>
-                <p class="hint">Домен действует и на поддомены. Изменение применится к новым соединениям.</p>
+                <p class="hint">A domain also applies to its subdomains. Changes apply to new connections.</p>
                 <div class="dlg-actions">
                     <span class="spacer"></span>
-                    <button type="button" class="btn" id="rr-cancel">Отмена</button>
-                    <button type="button" class="btn primary" id="rr-save">Сохранить</button>
+                    <button type="button" class="btn" id="rr-cancel">Cancel</button>
+                    <button type="button" class="btn primary" id="rr-save">Save</button>
                 </div>
             </div>
         </dialog>
@@ -79,18 +79,18 @@ export function mountRouteRuleDialog() {
         const kind = $("#rr-kind").value;
 
         if (!value) {
-            toast("Укажите домен или IP", "error");
+            toast("Enter a domain or IP", "error");
             return;
         }
 
-        const label = { proxy: "через VPN", direct: "напрямую", block: "блок" }[kind];
+        const label = { proxy: "via VPN", direct: "direct", block: "block" }[kind];
         const save = $("#rr-save");
         save.disabled = true;
 
         try {
             await saveSettings(withRouteRule(store.S.data.settings, value, kind));
             $("#dlg-route-rule").close();
-            toast(`Правило добавлено: ${value} → ${label}`);
+            toast(`Rule added: ${value} → ${label}`);
             await refresh();
         } catch (e) {
             toast(String(e), "error");

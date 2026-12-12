@@ -1,4 +1,4 @@
-// "Расширенные" tab (developer mode): fill, read, per-field defaults, the config
+// "Advanced" tab (developer mode): fill, read, per-field defaults, the config
 // patch preview and the reset of the whole tab.
 import { $ } from "../../shared/lib/index.js";
 import { patchWarnings, previewConfig } from "../../shared/api/index.js";
@@ -18,10 +18,10 @@ export function fillAdvanced(s) {
   f.default_interface.value = s.default_interface || "";
   f.default_mark.value = s.default_mark ?? "";
   f.config_patch.value = s.config_patch || "";
-  $("#adv-net-now").textContent = `Сейчас: MTU ${s.mtu}; DNS (удалённый): ${(s.dns_upstream || []).join(", ") || "по умолчанию"}${
-    (s.dns_direct || []).length ? `; DNS (домашний): ${s.dns_direct.join(", ")}` : ""
+  $("#adv-net-now").textContent = `Currently: MTU ${s.mtu}; DNS (remote): ${(s.dns_upstream || []).join(", ") || "default"}${
+    (s.dns_direct || []).length ? `; DNS (home): ${s.dns_direct.join(", ")}` : ""
   }.`;
-  $("#adv-geo-urls").textContent = `Правила .srs: ${s.geo_srs_url || "—"} · geosite.dat: ${s.geosite_url || "—"} · geoip.dat: ${s.geoip_url || "—"}`;
+  $("#adv-geo-urls").textContent = `.srs rules: ${s.geo_srs_url || "—"} · geosite.dat: ${s.geosite_url || "—"} · geoip.dat: ${s.geoip_url || "—"}`;
   showPatchStatus();
   hidePreview();
   markChangedAdvanced();
@@ -96,7 +96,7 @@ function showPatchStatus() {
   const f = $("#settings-form");
   const p = patchProblem(f.config_patch.value);
   const el = $("#patch-status");
-  el.textContent = p || (f.config_patch.value.trim() ? "JSON разобран; ядро проверит итог при сохранении." : "Патча нет.");
+  el.textContent = p || (f.config_patch.value.trim() ? "JSON parsed; the core will check the result on save." : "No patch.");
   el.style.color = p ? "var(--bad)" : "";
 }
 
@@ -121,7 +121,7 @@ export async function confirmWeakPatch(settings) {
   el.textContent = warnings.join("\n");
   el.style.whiteSpace = "pre-line";
   el.hidden = false;
-  return confirm(`${warnings.join("\n")}\n\nСохранить патч всё равно?`);
+  return confirm(`${warnings.join("\n")}\\n\\nSave the patch anyway?`);
 }
 
 function hidePreview() {
@@ -151,7 +151,7 @@ async function showPreview(btn) {
   }
 }
 
-// One field back to its default (the form only: "Сохранить" applies it).
+// One field back to its default (the form only: "Save" applies it).
 function resetField(key) {
   const f = $("#settings-form");
   if (key === "config_patch") f.config_patch.value = "";
@@ -164,11 +164,11 @@ function resetField(key) {
 }
 
 function resetAll() {
-  const connected = store.S.status.connected ? " Подключение перезапустится после сохранения." : "";
-  if (!confirm(`Сбросить все поля вкладки «Расширенные» (лимиты, туннель, автовыбор, детектор, базы, переопределения конфига) к значениям по умолчанию?${connected}`)) return;
+  const connected = store.S.status.connected ? " The connection will restart after saving." : "";
+  if (!confirm(`Reset all fields of the “Advanced” tab (limits, tunnel, auto-select, detector, databases, config overrides) to their defaults?${connected}`)) return;
   fillAdvanced({ ...store.S.data.settings, ...advancedDefaults() });
   checkSettingsDirty();
-  toast("Раздел сброшен в форме: нажмите «Сохранить»");
+  toast("Section reset in the form: press “Save”");
 }
 
 export function initAdvanced() {

@@ -1,18 +1,18 @@
 // The address server tests and auto-select checks request through a server
-// ("Проверка связи"). Pure: the presets and the check of a typed address.
+// ("Connectivity check"). Pure: the presets and the check of a typed address.
 
 export const DEFAULT_PROBE_URL = "http://www.gstatic.com/generate_204";
 
 // Ready choices; the first is the default. Any 2xx answer counts (204 from
 // generate_204, 200 from Apple's page).
 export const PROBE_PRESETS = [
-  { url: DEFAULT_PROBE_URL, label: "Google (gstatic.com), HTTP (без TLS, чистая задержка)" },
+  { url: DEFAULT_PROBE_URL, label: "Google (gstatic.com), HTTP (no TLS, pure latency)" },
   { url: "https://www.gstatic.com/generate_204", label: "Google (gstatic.com), HTTPS" },
   { url: "https://cp.cloudflare.com/generate_204", label: "Cloudflare, HTTPS" },
-  { url: "http://cp.cloudflare.com/generate_204", label: "Cloudflare, HTTP (без TLS, чистая задержка)" },
+  { url: "http://cp.cloudflare.com/generate_204", label: "Cloudflare, HTTP (no TLS, pure latency)" },
   { url: "http://edge-http.microsoft.com/captiveportal/generate_204", label: "Microsoft, HTTP" },
   { url: "https://connectivitycheck.grapheneos.network/generate_204", label: "GrapheneOS, HTTPS" },
-  { url: "http://captive.apple.com/hotspot-detect.html", label: "Apple, HTTP (отвечает 200)" },
+  { url: "http://captive.apple.com/hotspot-detect.html", label: "Apple, HTTP (responds 200)" },
 ];
 
 export const CUSTOM_PROBE = "custom";
@@ -29,17 +29,17 @@ export function probeChoice(url) {
 // host, no login, not absurdly long.
 export function probeUrlProblem(url) {
   const s = (url || "").trim();
-  if (!s) return "укажите адрес";
-  if (s.length > MAX_URL) return "слишком длинный адрес";
+  if (!s) return "enter an address";
+  if (s.length > MAX_URL) return "address too long";
   let u;
   try {
     u = new URL(s);
   } catch {
-    return "нужен адрес вида https://example.com/путь";
+    return "an address like https://example.com/path is required";
   }
-  if (u.protocol !== "http:" && u.protocol !== "https:") return "нужен адрес http:// или https://";
-  if (!u.hostname) return "нет имени сервера";
-  if (u.username || u.password) return "логин и пароль в адресе не нужны";
+  if (u.protocol !== "http:" && u.protocol !== "https:") return "an http:// or https:// address is required";
+  if (!u.hostname) return "no server name";
+  if (u.username || u.password) return "login and password in the address are not needed";
   return null;
 }
 
@@ -52,10 +52,10 @@ export function probeValue(choice, custom) {
 // The first problem of the pair, as a message, or null.
 export function probeSettingsProblem(url, fallback) {
   const main = probeUrlProblem(url);
-  if (main) return `Проверка связи: ${main}`;
+  if (main) return `Connectivity check: ${main}`;
   if ((fallback || "").trim()) {
     const fb = probeUrlProblem(fallback);
-    if (fb) return `Запасной адрес проверки: ${fb}`;
+    if (fb) return `Fallback check address: ${fb}`;
   }
   return null;
 }

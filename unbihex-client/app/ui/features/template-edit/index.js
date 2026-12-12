@@ -15,7 +15,7 @@ export function openTemplateDialog(id, withServer) {
   const t = findTemplate(id);
   tplEdit = t ? t.id : null;
   tplPicked = new Set(t ? t.servers : withServer ? [withServer] : []);
-  $("#tpl-title").textContent = t ? "Шаблон" : "Новый шаблон";
+  $("#tpl-title").textContent = t ? "Template" : "New template";
   $("#tpl-name").value = t ? t.name : "";
   $("#tpl-search").value = "";
   $("#tpl-del").hidden = !t;
@@ -38,7 +38,7 @@ function renderTemplateServers() {
   const S = store.S;
   const match = serverMatcher();
   const groups = S.data.subscriptions.map((sub) => [sub.name, serversOf(sub.id)]);
-  groups.push(["Добавлены вручную", S.data.servers.filter((s) => !s.subscription_id)]);
+  groups.push(["Added manually", S.data.servers.filter((s) => !s.subscription_id)]);
   const html = groups
     .map(([title, list]) => {
       const rows = list.filter(match);
@@ -51,7 +51,7 @@ function renderTemplateServers() {
         .join("")}`;
     })
     .join("");
-  $("#tpl-servers").innerHTML = html || '<p class="hint">Ничего не найдено</p>';
+  $("#tpl-servers").innerHTML = html || '<p class="hint">Nothing found</p>';
   tplCount();
 }
 
@@ -59,16 +59,16 @@ function tplCount() {
   const ids = visibleServerIds();
   const all = ids.length > 0 && ids.every((id) => tplPicked.has(id));
   const btn = $("#tpl-all");
-  btn.textContent = all ? "Снять все" : "Выбрать все";
+  btn.textContent = all ? "Deselect all" : "Select all";
   btn.disabled = !ids.length;
   const n = [...tplPicked].filter((id) => store.S.data.servers.some((s) => s.id === id)).length;
-  $("#tpl-count").textContent = `выбрано: ${n}`;
+  $("#tpl-count").textContent = `selected: ${n}`;
 }
 
 async function saveTemplate() {
   const name = $("#tpl-name").value.trim();
   if (!name) {
-    toast("Введите название шаблона", "error");
+    toast("Enter a template name", "error");
     $("#tpl-name").focus();
     return;
   }
@@ -87,7 +87,7 @@ async function saveTemplate() {
 
 async function deleteTemplate() {
   const t = findTemplate(tplEdit);
-  if (!t || !confirm(`Удалить шаблон «${t.name}»? Серверы останутся.`)) return;
+  if (!t || !confirm(`Delete template “${t.name}”? The servers will stay.`)) return;
   $("#dlg-tpl").close();
   await reported(deleteOnBackend(t.id)).catch(() => {});
   await refresh();

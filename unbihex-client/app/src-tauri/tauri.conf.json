@@ -27,7 +27,7 @@
     "active": true,
     "targets": "all",
     "category": "Utility",
-    "shortDescription": "VPN-клиент на ядре Unbihex",
+    "shortDescription": "VPN client on the Unbihex core",
     "publisher": "Crystalmasta",
     "copyright": "© 2026 Crystalmasta (github.com/crystalmasta)",
     "homepage": "https://github.com/crystalmasta",

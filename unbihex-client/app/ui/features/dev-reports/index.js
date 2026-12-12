@@ -7,7 +7,7 @@ import { toast } from "../../shared/ui/index.js";
 const android = () => Boolean(store.S && store.S.platform === "android");
 
 // Android shares the file; elsewhere a copy is saved.
-export const reportShareLabel = () => (android() ? "Поделиться" : "Сохранить как…");
+export const reportShareLabel = () => (android() ? "Share" : "Save as…");
 
 // `btn` is disabled while the dialog or the share sheet is up.
 async function busy(btn, work) {
@@ -23,12 +23,12 @@ async function busy(btn, work) {
 
 export function saveReportNow(seqs, filter, btn) {
   if (!seqs.length) {
-    toast("Нечего сохранять: под фильтр ничего не попало", "error");
+    toast("Nothing to save: no entries match the filter", "error");
     return;
   }
   busy(btn, async () => {
     const where = await reported(reportSave(seqs, filter));
-    toast(`Отчёт сохранён: ${where}`, "ok");
+    toast(`Report saved: ${where}`, "ok");
   });
 }
 
@@ -36,7 +36,7 @@ export function shareReport(name, btn) {
   if (!name) return;
   busy(btn, async () => {
     const path = await reported(reportShare(name));
-    if (path) toast(`Отчёт сохранён: ${path}`, "ok");
+    if (path) toast(`Report saved: ${path}`, "ok");
   });
 }
 
@@ -44,7 +44,7 @@ export function chooseReportDir(btn) {
   busy(btn, async () => {
     const dir = await reported(reportDirChoose());
     if (dir) {
-      toast("Папка для отчётов выбрана", "ok");
+      toast("Reports folder selected", "ok");
       await refresh();
     }
   });
@@ -53,7 +53,7 @@ export function chooseReportDir(btn) {
 export function resetReportDir(btn) {
   busy(btn, async () => {
     await reported(reportDirReset());
-    toast("Отчёты пишутся в папку приложения");
+    toast("Reports are written to the app folder");
     await refresh();
   });
 }

@@ -30,10 +30,10 @@ const run = async (sel, max, failOn, servers = fresh) => {
   }, sel).catch((e) => calls.push(`err:${e.message}`));
   return calls;
 };
-assert.ok(checkChain({ first: "b", mid: "", last: "d" }, snap).includes("уже идёт через"));
-assert.deepEqual(await run({ first: "b", mid: "", last: "d" }, 2, null, snap), ["err:Первый сервер уже идёт через другой сервер"]);
-assert.ok(checkChain({ first: "a", mid: "", last: "b" }, snap).includes("другую цепочку"));
-assert.ok(checkChain({ first: "d", mid: "b", last: "x" }, snap).includes("Промежуточный"));
+assert.ok(checkChain({ first: "b", mid: "", last: "d" }, snap).includes("already goes through"));
+assert.deepEqual(await run({ first: "b", mid: "", last: "d" }, 2, null, snap), ["err:The first server already goes through another server"]);
+assert.ok(checkChain({ first: "a", mid: "", last: "b" }, snap).includes("another chain"));
+assert.ok(checkChain({ first: "d", mid: "b", last: "x" }, snap).includes("Intermediate"));
 // Order as chosen: first = no via, mid.via = first, last.via = mid.
 assert.deepEqual(chainList([S("x", "X"), S("y", "Y", { via: "x" }), S("z", "Z", { via: "y" })])[0].hops, ["X", "Y", "Z"]);
 assert.deepEqual(await run({ first: "a", mid: "", last: "c" }, 2), ["c->a"]);
@@ -49,10 +49,10 @@ assert.deepEqual(stepHops(2, { first: "a", mid: "", last: "c" }, "c"), ["a", "c"
 assert.deepEqual(stepHops(2, { first: "a", mid: "b", last: "c" }), ["a", "b"]);
 assert.deepEqual(stepHops(2, { first: "a", mid: "b" }, "c"), ["a", "b", "c"]);
 assert.equal(stepHops(2, { first: "", mid: "", last: "c" }, "c"), null);
-assert.equal(optionLabel("N", { ms: 120 }), "N — 120 мс");
-assert.equal(optionLabel("N", { error: "x" }), "N — ошибка");
+assert.equal(optionLabel("N", { ms: 120 }), "N — 120 ms");
+assert.equal(optionLabel("N", { error: "x" }), "N — error");
 assert.equal(optionLabel("N", undefined), "N");
 assert.equal(pingView({ ms: 120 }).cls, "good");
 assert.equal(pingView({ ms: 900 }).cls, "bad");
-assert.equal(pingView({ error: "таймаут" }).text, "таймаут");
+assert.equal(pingView({ error: "timeout" }).text, "timeout");
 console.log("chains smoke: ok");

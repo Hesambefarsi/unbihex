@@ -85,14 +85,14 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
         if (result.resultCode == Activity.RESULT_OK && args != null) {
             launch(invoke, args)
         } else {
-            invoke.reject("Разрешение на VPN не выдано")
+            invoke.reject("VPN permission not granted")
         }
     }
 
     private fun launch(invoke: Invoke, args: StartArgs) {
         val generation = UnbihexVpnService.reserve(activity.applicationContext)
         if (generation == null) {
-            invoke.reject("VPN уже подключён или подключается")
+            invoke.reject("VPN is already connected or connecting")
             return
         }
         if (args.notification) {
@@ -110,11 +110,11 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
                 res.put("bootstrapDns", JSONArray(bootstrapDns))
                 invoke.resolve(res)
             } else {
-                invoke.reject(error ?: "Не удалось запустить VPN")
+                invoke.reject(error ?: "Could not start VPN")
             }
         }
         if (!registered) {
-            invoke.reject("Запуск VPN отменён")
+            invoke.reject("VPN start cancelled")
             return
         }
         val intent = Intent(activity, UnbihexVpnService::class.java).apply {
@@ -137,7 +137,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
         } catch (e: Exception) {
             val callback = UnbihexVpnService.takeCallback(generation)
             UnbihexVpnService.cancel(activity.applicationContext, generation)
-            callback?.invoke(null, null, generation, "Не удалось запустить VPN-сервис: ${e.message}")
+            callback?.invoke(null, null, generation, "Could not start the VPN service: ${e.message}")
         }
     }
 
@@ -202,7 +202,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
     fun markConnected(invoke: Invoke) {
         val args = invoke.parseArgs(GenerationArgs::class.java)
         if (UnbihexVpnService.markConnected(activity.applicationContext, args.generation)) invoke.resolve()
-        else invoke.reject("запуск VPN отменён")
+        else invoke.reject("VPN start cancelled")
     }
 
     /**
@@ -238,7 +238,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
                 res.put("apps", apps)
                 invoke.resolve(res)
             } catch (e: Exception) {
-                invoke.reject("Не удалось получить список приложений: ${e.message}")
+                invoke.reject("Could not get the app list: ${e.message}")
             }
         }.start()
     }
@@ -283,7 +283,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
                 )
                 res.put("uri", uri.toString())
             } catch (e: Exception) {
-                invoke.reject("Нет доступа к папке: ${e.message}")
+                invoke.reject("No access to the folder: ${e.message}")
                 return
             }
         }
@@ -295,7 +295,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
     fun scanQr(invoke: Invoke) {
         val options = ScanOptions()
             .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-            .setPrompt("Наведите камеру на QR-код")
+            .setPrompt("Point the camera at the QR code")
             .setBeepEnabled(false)
             .setOrientationLocked(false)
         startActivityForResult(invoke, options.createScanIntent(activity), "onQrScanned")
@@ -326,7 +326,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
             DevJournal.export(activity.applicationContext, args.uri, args.path, args.keep)
             invoke.resolve()
         } catch (e: Exception) {
-            invoke.reject("Отчёт не скопирован в папку: ${e.message}")
+            invoke.reject("Report not copied to the folder: ${e.message}")
         }
     }
 
@@ -358,10 +358,10 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
                 .putExtra(Intent.EXTRA_SUBJECT, name)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             send.clipData = ClipData.newRawUri(name, uri)
-            activity.startActivity(Intent.createChooser(send, "Отправить журнал"))
+            activity.startActivity(Intent.createChooser(send, "Share log"))
             invoke.resolve()
         } catch (e: Exception) {
-            invoke.reject("Не удалось поделиться журналом: ${e.message}")
+            invoke.reject("Could not share the log: ${e.message}")
         }
     }
 
@@ -393,7 +393,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
         try {
             val file = File(args.path).canonicalFile
             if (file.parentFile != updatesDir().canonicalFile || !file.isFile || !file.name.endsWith(".apk")) {
-                invoke.reject("Файл обновления не найден")
+                invoke.reject("Update file not found")
                 return
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
@@ -402,8 +402,8 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
                         Uri.parse("package:${activity.packageName}")))
                 } catch (_: Exception) {
                 }
-                invoke.reject("Android не разрешает Unbihex устанавливать обновления. В открывшихся настройках " +
-                    "включите «Разрешить установку из этого источника», вернитесь и нажмите «Обновить» ещё раз.")
+                invoke.reject("Android does not allow Unbihex to install updates. In the settings that open, " +
+                    "turn on “Allow from this source”, come back and press “Update” again.")
                 return
             }
             val uri = FileProvider.getUriForFile(activity, UnbihexFileProvider.authority(activity), file)
@@ -413,7 +413,7 @@ class VpnPlugin(private val activity: Activity) : Plugin(activity) {
             activity.startActivity(view)
             invoke.resolve()
         } catch (e: Exception) {
-            invoke.reject("Не удалось открыть установку: ${e.message}")
+            invoke.reject("Could not open the installer: ${e.message}")
         }
     }
 

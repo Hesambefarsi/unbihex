@@ -18,15 +18,15 @@ function serverHtml(s) {
   if (!s.unsupported) meta.push(esc(s.transport));
   // An unsupported server shows a ping only once one was measured (TCP/ICMP).
   if (!s.unsupported || pinging.has(s.id) || s.ping_ms != null || s.ping_error) meta.push(pingHtml(s));
-  if (s.fingerprint && hasFp(s)) meta.push(`<span class="s-fp">отпечаток ${esc(s.fingerprint)}</span>`);
-  if (s.trusted_sha256) meta.push('<span class="s-fp" title="Сертификат сервера доверен: принимается только он">сертификат доверен</span>');
-  if (s.via) meta.push(`<span class="s-fp link" data-goto="chains" title="Подключение идёт через другой сервер. Открыть экран «Цепочки»">через ${esc(s.via_name || "?")}</span>`);
-  if (s.chain_error) meta.push('<span class="reason" title="Цепочка сломана: первый сервер удалён, не поддерживается или цепочка слишком длинная">цепочка недоступна</span>');
+  if (s.fingerprint && hasFp(s)) meta.push(`<span class="s-fp">fingerprint ${esc(s.fingerprint)}</span>`);
+  if (s.trusted_sha256) meta.push('<span class="s-fp" title="Server certificate trusted: only it is accepted">certificate trusted</span>');
+  if (s.via) meta.push(`<span class="s-fp link" data-goto="chains" title="The connection goes through another server. Open the “Chains” screen">via ${esc(s.via_name || "?")}</span>`);
+  if (s.chain_error) meta.push('<span class="reason" title="The chain is broken: the first server was removed, is not supported, or the chain is too long">chain unavailable</span>');
   if (s.unsupported) meta.push(`<span class="reason">${esc(s.unsupported)}</span>`);
   const off = autoOff(s);
   return `<div class="server${sel ? " selected" : ""}${s.unsupported ? " unsupported" : ""}${off ? " auto-off" : ""}" data-server="${s.id}"${sel ? ' aria-current="true"' : ""}>
     <div class="s-main"><div class="s-name" title="${esc(s.name)}">${esc(s.name)}</div><div class="s-meta"><span class="badge">${esc(s.protocol)}</span>${meta.join('<span class="dot">·</span>')}</div></div>
-    <button class="icon-btn more-btn" data-menu-server="${s.id}" aria-label="Действия с сервером" title="Действия"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
+    <button class="icon-btn more-btn" data-menu-server="${s.id}" aria-label="Server actions" title="Actions"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
   </div>`;
 }
 
@@ -39,11 +39,11 @@ export function renderServerList() {
     groups.push({ id: sub.id, title: sub.name, servers: serversOf(sub.id) });
   }
   const manual = S.data.servers.filter((s) => !s.subscription_id);
-  if (manual.length) groups.push({ id: "manual", title: "Добавлены вручную", servers: manual });
+  if (manual.length) groups.push({ id: "manual", title: "Added manually", servers: manual });
 
   const root = $("#server-groups");
   if (!S.data.servers.length) {
-    root.innerHTML = `<div class="empty">Серверов пока нет.<br/>Добавьте ссылку на подписку от вашего VPN-провайдера.<br/><button class="btn primary" data-open="add">Добавить подписку</button></div>`;
+    root.innerHTML = `<div class="empty">No servers yet.<br/>Add a subscription link from your VPN provider.<br/><button class="btn primary" data-open="add">Add subscription</button></div>`;
     return;
   }
   root.innerHTML = groups
@@ -60,9 +60,9 @@ export function renderServerList() {
         <div class="group-head" data-toggle-group="${g.id}">
           <svg viewBox="0 0 24 24" class="chev"><path d="M9 6l6 6-6 6"/></svg>
           <span class="title">${esc(g.title)}</span>
-          <span class="count">${supported} из ${g.servers.length} доступно</span>
+          <span class="count">${supported} of ${g.servers.length} available</span>
         </div>
-        <div class="servers">${list.map(serverHtml).join("") || '<div class="empty">Пусто</div>'}</div>
+        <div class="servers">${list.map(serverHtml).join("") || '<div class="empty">Empty</div>'}</div>
       </div>`;
     })
     .join("");

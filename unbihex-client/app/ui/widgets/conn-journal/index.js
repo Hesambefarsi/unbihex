@@ -1,4 +1,4 @@
-// "Журнал → Соединения" (developer mode): the engine's connections, DNS queries
+// "Log → Connections" (developer mode): the engine's connections, DNS queries
 // and auto-select switches, live or from a saved report, with filters.
 import { journalClear, journalPage, reported, reportRead, reportsList } from "../../shared/api/index.js";
 import { $, esc, fmtBytes, onDataClick, plural } from "../../shared/lib/index.js";
@@ -43,27 +43,27 @@ function lastTs() {
 }
 
 function statusText(total, matched, shown) {
-  const parts = [`${matched} из ${total} ${plural(total, "записи", "записей", "записей")}`];
-  if (shown < matched) parts.push(`показаны последние ${shown}`);
+  const parts = [`${matched} of ${total} ${plural(total, "entries", "entries", "entries")}`];
+  if (shown < matched) parts.push(`showing the last ${shown}`);
   if (report) {
-    if (model.end && model.end.lost) parts.push(`потеряно событий: ${model.end.lost}`);
+    if (model.end && model.end.lost) parts.push(`events lost: ${model.end.lost}`);
     return parts.join(" · ");
   }
-  if (lost) parts.push(`потеряно событий: ${lost}`);
-  parts.push(paused ? "пауза" : active ? "идёт запись" : "VPN не подключён — новых событий нет");
+  if (lost) parts.push(`events lost: ${lost}`);
+  parts.push(paused ? "paused" : active ? "recording" : "VPN not connected — no new events");
   return parts.join(" · ");
 }
 
 function reportTitle() {
   const h = model.header || {};
-  const bits = [`Отчёт ${report}`];
-  if (h.client) bits.push(`клиент ${h.client}, ядро ${h.engine}`);
+  const bits = [`Report ${report}`];
+  if (h.client) bits.push(`client ${h.client}, core ${h.engine}`);
   if (h.os) bits.push(h.os);
-  if (h.mode) bits.push(`режим ${h.mode}`);
-  if (h.routing) bits.push(`маршрутизация «${h.routing}»`);
-  if (h.template) bits.push(`шаблон «${h.template}»`);
-  if (h.server) bits.push(`сервер «${h.server}»`);
-  if (h.filter) bits.push(`фильтр: ${h.filter}`);
+  if (h.mode) bits.push(`mode ${h.mode}`);
+  if (h.routing) bits.push(`routing “${h.routing}»`);
+  if (h.template) bits.push(`template “${h.template}»`);
+  if (h.server) bits.push(`server “${h.server}»`);
+  if (h.filter) bits.push(`filter: ${h.filter}`);
   return bits.join(" · ");
 }
 
@@ -72,7 +72,7 @@ function draw() {
   const f = readFilter();
   $("#j-range").hidden = f.period !== "custom";
   const apps = [...model.apps].sort((a, b) => a.localeCompare(b));
-  fillSelect($("#j-app"), [["", "Все приложения"], ["__none", "Неизвестно"], ...apps.map((a) => [a, a])], f.app);
+  fillSelect($("#j-app"), [["", "All apps"], ["__none", "Unknown"], ...apps.map((a) => [a, a])], f.app);
   const rows = filterRows(model, f, now);
   const shown = rows.slice(-SHOWN).reverse();
   setHtml($("#j-rows"), rowsHtml(shown, expanded, !report, now));
@@ -81,7 +81,7 @@ function draw() {
   if (report) $("#j-report-title").textContent = reportTitle();
   $("#j-report-share").textContent = reportShareLabel();
   for (const id of ["#j-pause", "#j-clear", "#j-save"]) $(id).disabled = Boolean(report);
-  $("#j-pause").textContent = paused ? "Продолжить" : "Пауза";
+  $("#j-pause").textContent = paused ? "Resume" : "Pause";
 }
 
 // Called every second while the view is open.
@@ -126,19 +126,19 @@ async function showReports() {
   const list = await reported(reportsList()).catch(() => null);
   if (!list) return;
   const dir = store.S.data.settings.report_dir;
-  $("#reports-dir").textContent = dir ? `Папка: ${dir}` : "Папка приложения (своя папка выбирается в «Настройки → Общие»).";
+  $("#reports-dir").textContent = dir ? `Folder: ${dir}` : "App folder (choose your own in “Settings → General”).";
   const label = esc(reportShareLabel());
   $("#reports-list").innerHTML = list.length
     ? list
         .map(
           (r) => `<div class="report-item">
           <div class="report-name">${esc(r.name)}<span class="hint"> · ${esc(fmtBytes(r.size))}</span></div>
-          <button type="button" class="btn small" data-report-open="${esc(r.name)}">Открыть</button>
+          <button type="button" class="btn small" data-report-open="${esc(r.name)}">Open</button>
           <button type="button" class="btn small" data-report-share="${esc(r.name)}">${label}</button>
         </div>`,
         )
         .join("")
-    : `<p class="hint">Отчётов пока нет: отчёт пишется за каждое подключение в режиме разработчика.</p>`;
+    : `<p class="hint">No reports yet: a report is written for every connection in developer mode.</p>`;
   $("#dlg-reports").showModal();
 }
 

@@ -99,7 +99,7 @@ object DevJournal {
                         val dst = parse(item.dst)
                         val proto = if (item.udp) OsConstants.IPPROTO_UDP else OsConstants.IPPROTO_TCP
                         when {
-                            cm == null -> { if (error == null) error = "нет ConnectivityManager"; -1 }
+                            cm == null -> { if (error == null) error = "no ConnectivityManager"; -1 }
                             src == null || dst == null -> -1
                             else -> cm.getConnectionOwnerUid(proto, src, dst)
                         }
@@ -135,9 +135,9 @@ object DevJournal {
         val parent = DocumentsContract.buildDocumentUriUsingTree(tree, treeId)
         val file = File(path)
         val doc = DocumentsContract.createDocument(cr, parent, "application/octet-stream", file.name)
-            ?: throw IllegalStateException("папка недоступна")
+            ?: throw IllegalStateException("folder unavailable")
         cr.openOutputStream(doc)?.use { out -> file.inputStream().use { it.copyTo(out) } }
-            ?: throw IllegalStateException("файл не открылся")
+            ?: throw IllegalStateException("file did not open")
         val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, treeId)
         val reports = ArrayList<Pair<String, String>>()
         cr.query(

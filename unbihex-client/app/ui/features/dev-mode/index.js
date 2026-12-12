@@ -19,12 +19,12 @@ export async function tapVersion() {
   taps = now - last > GAP_MS ? 1 : taps + 1;
   last = now;
   if (devModeOn()) {
-    if (taps === 1) toast("Режим разработчика уже включён");
+    if (taps === 1) toast("Developer mode is already on");
     return;
   }
   const left = TAPS - taps;
   if (left > 0) {
-    if (left <= 4) toast(`Ещё ${left} ${plural(left, "нажатие", "нажатия", "нажатий")} — и включится режим разработчика`);
+    if (left <= 4) toast(`${left} more ${plural(left, "tap", "taps", "taps")} to enable developer mode`);
     return;
   }
   taps = 0;
@@ -33,7 +33,7 @@ export async function tapVersion() {
   } catch {
     return;
   }
-  toast("Режим разработчика включён: в «Журнале» появились соединения", "ok");
+  toast("Developer mode on: connections now appear in the Log", "ok");
   await refresh();
 }
 
@@ -41,7 +41,7 @@ export async function disableDevMode(btn) {
   btn.disabled = true;
   try {
     await reported(setDevMode(false));
-    toast("Режим разработчика выключен");
+    toast("Developer mode off");
     await refresh();
   } catch {
     // shown by reported()

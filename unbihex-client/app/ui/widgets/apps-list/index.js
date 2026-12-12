@@ -45,14 +45,14 @@ function renderApps() {
           },
         )
         .join("")
-    : '<p class="hint">Ничего не найдено</p>';
-  $("#apps-picked").textContent = `выбрано: ${appsPicked.size}`;
+    : '<p class="hint">Nothing found</p>';
+  $("#apps-picked").textContent = `selected: ${appsPicked.size}`;
 }
 
 export async function openAppsDialog() {
   appsPicked = new Set(store.S.data.settings.android_apps || []);
   $("#apps-search").value = "";
-  $("#apps-list").innerHTML = '<p class="hint">Загрузка…</p>';
+  $("#apps-list").innerHTML = '<p class="hint">Loading…</p>';
   $("#dlg-apps").showModal();
   if (!appsAll) {
     try {

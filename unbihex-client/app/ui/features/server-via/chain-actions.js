@@ -14,14 +14,14 @@ export async function makeChain(sel) {
     maxChain: () => store.S.data.settings.max_chain || 2,
     // applySettings reports a refusal itself and does not throw: check the result.
     setMaxChain: async (n) => {
-      await applySettings({ ...store.S.data.settings, max_chain: n }, `Длина цепочек увеличена до ${n}`);
-      if (store.S.data.settings.max_chain < n) throw new Error("Не удалось разрешить цепочку такой длины");
+      await applySettings({ ...store.S.data.settings, max_chain: n }, `Chain length increased to ${n}`);
+      if (store.S.data.settings.max_chain < n) throw new Error("Could not resolve a chain of this length");
     },
     setVia: (id, via) => setServerVia(id, via),
   };
   try {
     await createChain(api, sel);
-    toast("Цепочка создана", "ok");
+    toast("Chain created", "ok");
     return true;
   } catch (e) {
     toast(msg(e), "error");
@@ -35,7 +35,7 @@ export async function makeChain(sel) {
 export async function removeChain(ids) {
   try {
     for (const id of ids.filter(Boolean)) await setServerVia(id, null);
-    toast("Цепочка удалена", "ok");
+    toast("Chain deleted", "ok");
   } catch (e) {
     toast(msg(e), "error");
   }

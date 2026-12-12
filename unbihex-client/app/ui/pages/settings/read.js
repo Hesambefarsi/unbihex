@@ -5,7 +5,7 @@ import { probeValue } from "../../entities/settings/index.js";
 
 const num = (v) => (String(v).trim() === "" ? NaN : Number(v));
 
-// The "Расширенные" tab's values as the form holds them (a blank number stays
+// The "Advanced" tab's values as the form holds them (a blank number stays
 // NaN, so it is told from a zero and refused before saving).
 function readAdvanced(f) {
   const advanced = {};

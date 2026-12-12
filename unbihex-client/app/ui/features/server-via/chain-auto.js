@@ -2,7 +2,7 @@
 // name search, the order by measured delay and the automatic pick of a chain. No store, no DOM.
 import { chainOptions } from "./chains.js";
 
-export const NOT_ENOUGH = "Не хватает рабочих серверов в пуле";
+export const NOT_ENOUGH = "Not enough working servers in the pool";
 // A step picks a random server among this many of the fastest working ones.
 export const TOP = 5;
 

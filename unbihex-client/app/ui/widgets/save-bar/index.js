@@ -1,5 +1,5 @@
-// By Finorion (github.com/Finorion), PR #58: "Сохранить / Отменить" only while
-// something on any tab of the settings form is not saved. "Сохранить" submits the form.
+// By Finorion (github.com/Finorion), PR #58: "Save / Cancel" only while
+// something on any tab of the settings form is not saved. "Save" submits the form.
 import { $ } from "../../shared/lib/index.js";
 import { saveBarMarkup } from "./markup.js";
 

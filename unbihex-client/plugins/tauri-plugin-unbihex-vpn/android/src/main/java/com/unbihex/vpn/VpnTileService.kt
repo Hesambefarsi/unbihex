@@ -25,7 +25,7 @@ private fun startHeadless(context: Context) {
             .putExtra(UnbihexVpnService.EXTRA_GENERATION, generation))
     } catch (e: Exception) {
         UnbihexVpnService.cancel(context, generation)
-        Toast.makeText(context, "Не удалось запустить VPN: ${e.message}", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, "Could not start VPN: ${e.message}", Toast.LENGTH_LONG).show()
     }
 }
 
@@ -110,7 +110,7 @@ class VpnTileService : TileService() {
                 val i = Intent(this, UnbihexProxyService::class.java).setAction(UnbihexProxyService.ACTION_TILE_START)
                 if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
             } catch (e: Exception) {
-                Toast.makeText(this, "Не удалось запустить прокси: ${e.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Could not start proxy: ${e.message}", Toast.LENGTH_LONG).show()
             }
             update()
             return

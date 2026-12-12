@@ -7,10 +7,10 @@ const markup = `<dialog id="dlg-qr">
     <div class="dlg">
       <h2 id="qr-title"></h2>
       <div class="qr-box" id="qr-box"></div>
-      <p class="hint reason">В QR-коде ключи доступа: показывайте его только тем, кому доверяете.</p>
+      <p class="hint reason">The QR code contains access keys: show it only to people you trust.</p>
       <div class="dlg-actions">
         <span class="spacer"></span>
-        <button type="button" class="btn" id="qr-close">Закрыть</button>
+        <button type="button" class="btn" id="qr-close">Close</button>
       </div>
     </div>
   </dialog>`;

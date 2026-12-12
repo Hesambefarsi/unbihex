@@ -6,7 +6,7 @@ import { store } from "../../shared/model/index.js";
 import { copyText, toast } from "../../shared/ui/index.js";
 
 // Android shares the file; elsewhere it is saved.
-export const logSaveLabel = () => (store.S && store.S.platform === "android" ? "Поделиться" : "Сохранить в файл");
+export const logSaveLabel = () => (store.S && store.S.platform === "android" ? "Share" : "Save to file");
 
 export async function copyLogs() {
   copyText(await reported(exportLogs()));
@@ -17,7 +17,7 @@ export async function saveLogsFile(btn) {
   btn.disabled = true;
   try {
     const path = await reported(saveLogs());
-    if (path) toast(`Журнал сохранён: ${path}`, "ok");
+    if (path) toast(`Log saved: ${path}`, "ok");
   } catch {
     // shown by reported()
   } finally {

@@ -1,4 +1,4 @@
-// "Подписки": the subscription cards and "Обновить все".
+// "Subscriptions": the subscription cards and "Update all".
 import { $ } from "../../shared/lib/index.js";
 import { updateAll } from "../../features/subscription-update/index.js";
 import { initSubscriptionList, renderSubscriptionList } from "../../widgets/subscription-list/index.js";

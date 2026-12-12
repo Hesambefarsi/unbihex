@@ -18,9 +18,9 @@ export function autoLiveHtml(auto, nowSecs) {
     let delayText;
 
     if (member.alive === false) {
-      delayText = "не отвечает";
+      delayText = "not responding";
     } else if (member.smooth_ms != null) {
-      delayText = `${member.smooth_ms} мс`;
+      delayText = `${member.smooth_ms} ms`;
     } else {
       delayText = "—";
     }
@@ -34,7 +34,7 @@ export function autoLiveHtml(auto, nowSecs) {
   const switches = auto.switches || [];
 
   if (switches.length === 0) {
-    return serverHtml + `<div class="auto-head">Переключений: 0</div><div class="muted">Переключений пока не было</div>`;
+    return serverHtml + `<div class="auto-head">Switches: 0</div><div class="muted">No switches yet</div>`;
   }
 
   // Newest first.
@@ -44,31 +44,31 @@ export function autoLiveHtml(auto, nowSecs) {
   let lastText = "";
 
   if (s >= 60 * 60 * 24) {
-    lastText = `${Math.floor(s / 86400)} дн назад`;
+    lastText = `${Math.floor(s / 86400)} d ago`;
   } else if (s >= 60 * 60) {
-    lastText = `${Math.floor(s / 3600)} ч назад`;
+    lastText = `${Math.floor(s / 3600)} h ago`;
   } else if (s >= 60) {
-    lastText = `${Math.floor(s / 60)} мин назад`;
+    lastText = `${Math.floor(s / 60)} min ago`;
   } else {
-    lastText = `${s} с назад`;
+    lastText = `${s} s ago`;
   }
 
   const switchesHtml = newestSwitches.map(switchData => {
-    const time = new Date(switchData.at * 1000).toLocaleTimeString("ru-RU");
+    const time = new Date(switchData.at * 1000).toLocaleTimeString("en-GB");
     let reason = "";
 
     if (switchData.from_alive === false) {
-      reason = "прежний не отвечал";
+      reason = "the previous one was not responding";
     } else if (switchData.from_ms != null && switchData.to_ms != null && switchData.to_ms < switchData.from_ms) {
-      reason = `быстрее: ${switchData.to_ms} мс против ${switchData.from_ms} мс`;
+      reason = `faster: ${switchData.to_ms} ms vs ${switchData.from_ms} ms`;
     } else {
-      reason = "выбран заново";
+      reason = "selected again";
     }
 
     return `<li>${time} ${esc(switchData.from)} → ${esc(switchData.to)} · ${esc(reason)}</li>`;
   }).join('');
 
-  const headContent = `Переключений: ${switches.length} · последнее ${lastText}`;
+  const headContent = `Switches: ${switches.length} · last ${lastText}`;
   const headHtml = `<div class="auto-head">${headContent}</div>`;
 
   return serverHtml + headHtml + `<ul class="auto-switches">${switchesHtml}</ul>`;

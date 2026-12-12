@@ -8,7 +8,7 @@ import { findServer } from "../../entities/server/index.js";
 import { findSubscription } from "../../entities/subscription/index.js";
 import { trustDialogMarkup } from "./markup.js";
 
-const APPLIES_LATER = "Применится при следующем подключении.";
+const APPLIES_LATER = "Applies on the next connection.";
 
 let trustServer = null;
 let trustHash = null;
@@ -19,11 +19,11 @@ export function formatFingerprint(hex) {
   return (hex.toUpperCase().match(/.{1,2}/g) || []).join(":");
 }
 
-// Reads the certificate, then asks. Nothing is saved before "Доверять".
+// Reads the certificate, then asks. Nothing is saved before "Trust".
 export async function openTrustDialog(id) {
   const s = findServer(id);
   if (!s) return;
-  toast("Читаю сертификат сервера…");
+  toast("Reading the server certificate…");
   let hash;
   try {
     hash = await reported(probeServerCert(id));
@@ -40,7 +40,7 @@ export async function openTrustDialog(id) {
 export async function resetTrust(id) {
   try {
     await reported(setServerTrust(id, null));
-    toast(`Доверенный сертификат сброшен. ${APPLIES_LATER}`, "ok");
+    toast(`Trusted certificate reset. ${APPLIES_LATER}`, "ok");
   } catch {}
   await refresh();
 }
@@ -52,7 +52,7 @@ export async function toggleSubscriptionTrust(id) {
   if (sub.trust_certs) {
     try {
       await reported(setSubscriptionTrust(id, false));
-      toast(`Доверие сертификатам выключено. ${APPLIES_LATER}`, "ok");
+      toast(`Certificate trust turned off. ${APPLIES_LATER}`, "ok");
     } catch {}
     await refresh();
     return;
@@ -71,7 +71,7 @@ export function trustCandidates() {
 export function openTrustAllDialog() {
   const n = trustCandidates().length;
   if (!n) return;
-  $("#trust-all-count").textContent = `Серверов: ${n}`;
+  $("#trust-all-count").textContent = `Servers: ${n}`;
   $("#dlg-trust-all").showModal();
 }
 
@@ -81,7 +81,7 @@ export function mountTrustCert() {
     $("#dlg-trust").close();
     try {
       await reported(setServerTrust(trustServer, trustHash));
-      toast(`Сертификат закреплён. ${APPLIES_LATER}`, "ok");
+      toast(`Certificate pinned. ${APPLIES_LATER}`, "ok");
     } catch {}
     await refresh();
   });
@@ -91,7 +91,7 @@ export function mountTrustCert() {
     try {
       const r = await reported(trustAllServers());
       $("#dlg-trust-all").close();
-      toast(`Закреплено: ${r.pinned}, ошибок: ${r.failed}. ${APPLIES_LATER}`, r.failed ? "error" : "ok");
+      toast(`Pinned: ${r.pinned}, errors: ${r.failed}. ${APPLIES_LATER}`, r.failed ? "error" : "ok");
     } catch {
       $("#dlg-trust-all").close();
     }
@@ -104,7 +104,7 @@ export function mountTrustCert() {
     try {
       const r = await reported(setSubscriptionTrust(trustSub, true));
       $("#dlg-trust-sub").close();
-      toast(`Закреплено: ${r.pinned}, ошибок: ${r.failed}. ${APPLIES_LATER}`, r.failed ? "error" : "ok");
+      toast(`Pinned: ${r.pinned}, errors: ${r.failed}. ${APPLIES_LATER}`, r.failed ? "error" : "ok");
     } catch {
       $("#dlg-trust-sub").close();
     }

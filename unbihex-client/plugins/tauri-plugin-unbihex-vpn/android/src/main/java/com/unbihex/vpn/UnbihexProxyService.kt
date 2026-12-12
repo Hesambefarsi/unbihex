@@ -64,17 +64,17 @@ class UnbihexProxyService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_KEEP -> {
-                goForeground(intent.getStringExtra(EXTRA_TEXT) ?: "Прокси")
+                goForeground(intent.getStringExtra(EXTRA_TEXT) ?: "Proxy")
                 running = true
             }
             ACTION_TILE_START -> {
-                goForeground("Подключение…")
+                goForeground("Connecting…")
                 val dir = applicationInfo.dataDir
                 worker.execute {
                     val error = try {
                         NativeVpn.startProxy(dir)
                     } catch (e: Throwable) {
-                        e.message ?: "ошибка запуска прокси"
+                        e.message ?: "proxy start error"
                     }
                     if (error == null) {
                         running = true
@@ -125,8 +125,8 @@ class UnbihexProxyService : Service() {
 
     private fun buildNotification(text: String): Notification {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Прокси", NotificationManager.IMPORTANCE_LOW)
-            channel.description = "Показывается, пока работает локальный прокси"
+            val channel = NotificationChannel(CHANNEL_ID, "Proxy", NotificationManager.IMPORTANCE_LOW)
+            channel.description = "Shown while the local proxy is running"
             channel.setShowBadge(false)
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
@@ -142,12 +142,12 @@ class UnbihexProxyService : Service() {
         }
         builder
             .setSmallIcon(R.drawable.ic_unbihex_vpn)
-            .setContentTitle("Прокси включён")
+            .setContentTitle("Proxy on")
             .setContentText(text)
             .setOngoing(true)
             .setShowWhen(false)
             .setCategory(Notification.CATEGORY_SERVICE)
-            .addAction(Notification.Action.Builder(null, "Отключить", stop).build())
+            .addAction(Notification.Action.Builder(null, "Disconnect", stop).build())
         packageManager.getLaunchIntentForPackage(packageName)?.let {
             builder.setContentIntent(PendingIntent.getActivity(this, 0, it, flags))
         }

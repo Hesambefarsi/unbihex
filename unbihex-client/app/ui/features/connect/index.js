@@ -11,7 +11,7 @@ export async function toggleConnect() {
   const wasConnected = S.status.connected;
   if (!wasConnected && !selectedServer()) {
     emit("navigate", "servers");
-    toast("Сначала выберите сервер");
+    toast("Select a server first");
     return;
   }
   store.busy = true;

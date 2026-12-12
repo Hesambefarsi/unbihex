@@ -5,10 +5,10 @@ export function pingHtml(s) {
   if (pinging.has(s.id)) return '<span class="ping">…</span>';
   if (s.ping_ms != null) {
     const cls = s.ping_ms < 300 ? "good" : s.ping_ms < 800 ? "mid" : "bad";
-    return `<span class="ping ${cls}">${s.ping_ms} мс</span>`;
+    return `<span class="ping ${cls}">${s.ping_ms} ms</span>`;
   }
   if (s.ping_error) {
-    const tip = s.ping_error === "сертификат не для этого адреса" ? ' title="Можно доверять сертификату: меню сервера (⋯) → «Доверять сертификату…»"' : "";
+    const tip = s.ping_error === "certificate is not for this address" ? ' title="You can trust the certificate: server menu (⋯) → “Trust certificate…”"' : "";
     return `<span class="ping bad"${tip}>${esc(s.ping_error)}</span>`;
   }
   return '<span class="ping">—</span>';

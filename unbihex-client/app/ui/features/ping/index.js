@@ -7,7 +7,7 @@ import { findServer, pinging, pingUsesProtocol } from "../../entities/server/ind
 export async function pingAll(btn) {
   const ids = store.S.data.servers.filter((s) => !s.unsupported || !pingUsesProtocol()).map((s) => s.id);
   if (!ids.length) {
-    toast("Нет серверов, которые поддерживает ядро");
+    toast("No servers supported by the core");
     return;
   }
   ids.forEach((id) => pinging.add(id));

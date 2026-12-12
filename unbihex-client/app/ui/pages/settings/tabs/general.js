@@ -1,69 +1,69 @@
 // Вкладка «Общие».
 export const generalMarkup = `          <fieldset data-tab="general">
-            <legend>Обновления<button type="button" class="info-btn" data-info="i-updates" aria-label="Подробнее">ⓘ</button></legend>
-            <p class="info" id="i-updates" hidden>Unbihex спрашивает у GitHub последний релиз <code>crystalmasta/unbihex</code> (только по HTTPS) не чаще раза в сутки. Ничего не скачивается без кнопки «Обновить». На Windows x64 скачивается установщик или portable-архив для вашей установки: клиент закроется, обновится и запустится снова (может потребоваться подтверждение администратора), на Android — APK для вашего процессора; файл сверяется с SHA-256 из того же релиза, подпись APK проверяет Android. На macOS и Linux — только ссылка на релиз. Ошибка сети не мешает VPN: проверка тихо повторится позже.</p>
-            <label class="check"><input name="check_updates" type="checkbox" /> <span>Проверять обновления автоматически</span></label>
+            <legend>Updates<button type="button" class="info-btn" data-info="i-updates" aria-label="Details">ⓘ</button></legend>
+            <p class="info" id="i-updates" hidden>Unbihex asks GitHub for the latest release <code>crystalmasta/unbihex</code> (over HTTPS only) no more than once a day. Nothing is downloaded without the “Update” button. On Windows x64 the installer or portable archive matching your installation is downloaded: the client closes, updates and starts again (administrator confirmation may be required); on Android — the APK for your processor; the file is verified against the SHA-256 from the same release, and Android verifies the APK signature. On macOS and Linux — only a link to the release. A network error does not affect the VPN: the check quietly repeats later.</p>
+            <label class="check"><input name="check_updates" type="checkbox" /> <span>Check for updates automatically</span></label>
             <div class="form-actions">
-              <button type="button" class="btn" id="update-check">Проверить сейчас</button>
+              <button type="button" class="btn" id="update-check">Check now</button>
             </div>
             <p class="hint" id="update-status"></p>
             <div class="update-box" id="update-box" hidden>
               <div class="update-title" id="update-title"></div>
               <pre class="update-notes" id="update-notes"></pre>
               <div class="form-actions">
-                <button type="button" class="btn primary" id="update-install">Обновить</button>
-                <a href="#" class="link" id="update-page" data-href="">Страница релиза</a>
+                <button type="button" class="btn primary" id="update-install">Refresh</button>
+                <a href="#" class="link" id="update-page" data-href="">Release page</a>
               </div>
             </div>
           </fieldset>
           <fieldset data-tab="general">
-            <legend>Запуск</legend>
+            <legend>Startup</legend>
             <div id="desktop-autostart">
-              <label class="check"><input name="auto_start" type="checkbox" /> <span>Запускать при входе в Windows</span></label>
-              <label class="check"><input name="auto_start_show_window" type="checkbox" /> <span>Открывать окно при автозапуске</span></label>
-              <label class="check"><input name="auto_start_admin" type="checkbox" /> <span>С правами администратора<button type="button" class="info-btn" data-info="i-autostart-admin" aria-label="Подробнее">ⓘ</button></span></label>
-              <p class="info" id="i-autostart-admin" hidden>Нужно для режима TUN. С правами администратора программа стартует заданием Планировщика заданий, без запроса UAC при входе. Включить или выключить такой автозапуск может только Unbihex, запущенный от администратора, — программа предложит перезапуск. Без этих прав в режиме TUN подключиться при входе не выйдет — откроется окно с причиной. Портативную версию отключите здесь, прежде чем удалять её папку.</p>
+              <label class="check"><input name="auto_start" type="checkbox" /> <span>Start when signing in to Windows</span></label>
+              <label class="check"><input name="auto_start_show_window" type="checkbox" /> <span>Open the window on autostart</span></label>
+              <label class="check"><input name="auto_start_admin" type="checkbox" /> <span>With administrator rights<button type="button" class="info-btn" data-info="i-autostart-admin" aria-label="Details">ⓘ</button></span></label>
+              <p class="info" id="i-autostart-admin" hidden>Required for TUN mode. With administrator rights the program starts via a Task Scheduler task, without a UAC prompt at sign-in. Only Unbihex running as administrator can turn this autostart on or off — the program will offer a restart. Without these rights, connecting at sign-in in TUN mode will not work — a window with the reason will open. Turn the portable version off here before deleting its folder.</p>
             </div>
-            <label class="check"><input name="auto_connect" type="checkbox" /> <span>Подключаться при запуске</span></label>
+            <label class="check"><input name="auto_connect" type="checkbox" /> <span>Connect on launch</span></label>
             <div id="android-notification">
-              <label class="check"><input name="android_notification" type="checkbox" /> <span>Уведомление «VPN включён»<button type="button" class="info-btn" data-info="i-notification" aria-label="Подробнее">ⓘ</button></span></label>
-              <p class="info" id="i-notification" hidden>Держит VPN включённым, когда приложение смахнули из недавних. Без уведомления Android может закрыть VPN в фоне. Действует со следующего подключения.</p>
+              <label class="check"><input name="android_notification" type="checkbox" /> <span>“VPN is on” notification<button type="button" class="info-btn" data-info="i-notification" aria-label="Details">ⓘ</button></span></label>
+              <p class="info" id="i-notification" hidden>Keeps the VPN on when the app is swiped away from recents. Without the notification Android may close the VPN in the background. Takes effect on the next connection.</p>
             </div>
           </fieldset>
           <fieldset data-tab="general">
-            <legend>Журнал</legend>
-            <label><span class="lbl">Подробность журнала</span>
+            <legend>Log</legend>
+            <label><span class="lbl">Log verbosity</span>
               <select name="log_level">
-                <option value="error">Только ошибки</option>
-                <option value="warn">Предупреждения</option>
-                <option value="info">Обычная</option>
-                <option value="debug">Отладка</option>
+                <option value="error">Errors only</option>
+                <option value="warn">Warnings</option>
+                <option value="info">Normal</option>
+                <option value="debug">Debug</option>
               </select>
             </label>
           </fieldset>
           <fieldset data-tab="general" id="dev-settings" hidden>
-            <legend>Режим разработчика<button type="button" class="info-btn" data-info="i-dev" aria-label="Подробнее">ⓘ</button></legend>
-            <p class="info" id="i-dev" hidden>В «Журнале» появляется вкладка «Соединения»: каждое соединение и UDP-поток (приложение, домен, порт, правило, маршрут, байты, длительность, причина закрытия), DNS-запросы, смена шаблона и сервера автовыбором. За каждое подключение пишется отчёт <code>unbihex-report-*.jsonl</code> (JSON Lines, ключи, UUID и пароли скрыты). Удаляются только свои старые отчёты сверх числа ниже. Приложение-владелец определяется на Android, Windows и Linux; на macOS и iOS — «—». Включается семью нажатиями по версии внизу «Общих».</p>
+            <legend>Developer mode<button type="button" class="info-btn" data-info="i-dev" aria-label="Details">ⓘ</button></legend>
+            <p class="info" id="i-dev" hidden>A “Connections” tab appears in the “Log”: every connection and UDP flow (app, domain, port, rule, route, bytes, duration, close reason), DNS queries, template and server changes by auto-select. A report is written for every connection <code>unbihex-report-*.jsonl</code> (JSON Lines, keys, UUIDs and passwords hidden). Only your own old reports beyond the number below are deleted. The owning app is determined on Android, Windows and Linux; on macOS and iOS — “—”. Enabled by seven taps on the version at the bottom of “General”.</p>
             <div class="form-actions">
               <span class="hint" id="report-dir"></span>
             </div>
             <div class="form-actions">
-              <button type="button" class="btn" id="report-dir-choose">Выбрать папку для отчётов</button>
-              <button type="button" class="btn" id="report-dir-reset">Папка приложения</button>
+              <button type="button" class="btn" id="report-dir-choose">Choose reports folder</button>
+              <button type="button" class="btn" id="report-dir-reset">App folder</button>
             </div>
-            <label><span class="lbl">Хранить отчётов (1–100)</span>
+            <label><span class="lbl">Reports to keep (1–100)</span>
               <input name="report_keep" type="number" min="1" max="100" step="1" />
             </label>
             <div class="form-actions">
-              <button type="button" class="btn danger" id="dev-off">Выключить режим разработчика</button>
+              <button type="button" class="btn danger" id="dev-off">Turn off developer mode</button>
             </div>
           </fieldset>
           <fieldset data-tab="general">
-            <legend>Сброс</legend>
+            <legend>Reset</legend>
             <div class="form-actions">
-              <button type="button" class="btn danger" id="settings-reset">Сбросить все настройки</button>
-              <button type="button" class="info-btn" data-info="i-reset" aria-label="Подробнее">ⓘ</button>
+              <button type="button" class="btn danger" id="settings-reset">Reset all settings</button>
+              <button type="button" class="info-btn" data-info="i-reset" aria-label="Details">ⓘ</button>
             </div>
-            <p class="info" id="i-reset" hidden>Все настройки, в том числе режим, маршрутизация, DNS, списки сайтов и приложения в VPN, вернутся к значениям по умолчанию и сразу сохранятся. Серверы, подписки, выбранный сервер, исключения и шаблоны автовыбора (выбранный шаблон сбросится на «Все серверы») и отпечатки отдельных серверов останутся; пароль для устройств в сети и идентификатор устройства не меняются.</p>
+            <p class="info" id="i-reset" hidden>All settings, including the mode, routing, DNS, site lists and apps in VPN, return to their defaults and are saved immediately. Servers, subscriptions, the selected server, exclusions and auto-select templates (the selected template resets to “All servers”) and the fingerprints of individual servers are kept; the password for devices on the network and the device identifier do not change.</p>
           </fieldset>
 `;

@@ -1,4 +1,4 @@
-// "Цепочки": a form (first, middle, last server) and the list of chains.
+// "Chains": a form (first, middle, last server) and the list of chains.
 // Redrawn only while open and when the data it shows changed.
 import { $, esc, onDataClick } from "../../shared/lib/index.js";
 import { pingChain, pingChainCandidates } from "../../shared/api/index.js";
@@ -47,7 +47,7 @@ function fillSelect(i, want) {
     res: cands[i],
     keep,
   });
-  const head = i === 1 ? "— без промежуточного —" : "— выберите сервер —";
+  const head = i === 1 ? "— no intermediate —" : "— select a server —";
   el.innerHTML = `<option value="">${head}</option>` +
     list.map((s) => `<option value="${s.id}" data-name="${esc(s.name)}">${esc(s.name)}</option>`).join("");
   el.value = list.some((s) => s.id === keep) ? keep : "";
@@ -60,7 +60,7 @@ const fillAll = (want = {}) => KEYS.forEach((k, i) => fillSelect(i, want[k]));
 function fillPool() {
   const el = $("#chain-pool");
   const old = el.value;
-  el.innerHTML = '<option value="">Все серверы</option>' +
+  el.innerHTML = '<option value="">All servers</option>' +
     templates().map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
   el.value = templates().some((t) => t.id === old) ? old : "";
 }
@@ -68,18 +68,18 @@ function fillPool() {
 function drawPreview() {
   const name = (el) => (el.value ? el.selectedOptions[0].dataset.name : "…");
   const parts = [name($("#chain-first")), ...($("#chain-mid").value ? [name($("#chain-mid"))] : []), name($("#chain-last"))];
-  $("#chain-preview").textContent = ["Вы", ...parts, "Интернет"].join(" → ");
+  $("#chain-preview").textContent = ["You", ...parts, "Internet"].join(" → ");
 }
 
 function listHtml() {
-  if (!chains.length) return '<div class="chain-row empty-row">Цепочек пока нет</div>';
+  if (!chains.length) return '<div class="chain-row empty-row">No chains yet</div>';
   const cur = store.S.status.connected && store.S.status.info ? store.S.status.info.server_id : null;
   return chains.map((c) => {
     const on = c.id === cur;
     return `<div class="chain-row${c.error ? " broken" : ""}">
       <div class="chain-text">${c.hops.map(esc).join(" → ")}${c.error ? `<div class="reason">${esc(c.error)}</div>` : ""}</div>
-      <button class="btn small primary" data-chain-connect="${c.id}"${on || c.error ? " disabled" : ""}>${on ? "Подключено" : "Подключиться"}</button>
-      <button class="btn small danger" data-chain-del="${c.id}">Удалить</button>
+      <button class="btn small primary" data-chain-connect="${c.id}"${on || c.error ? " disabled" : ""}>${on ? "Connected" : "Connect"}</button>
+      <button class="btn small danger" data-chain-del="${c.id}">Delete</button>
     </div>`;
   }).join("");
 }
@@ -110,7 +110,7 @@ function setPing(i, r, text) {
   const v = text ? { text, cls: "" } : pingView(r);
   el.className = `ping-val ping ${v.cls}`;
   el.textContent = v.text;
-  el.title = v.title || "Измерить ещё раз";
+  el.title = v.title || "Measure again";
 }
 
 // The delay of step `i` through the servers chosen in front of it.
@@ -119,7 +119,7 @@ async function measureStep(i) {
   const s = sel();
   if (!s[KEYS[i]]) return setPing(i, null);
   const hops = stepHops(i, s, s[KEYS[i]]);
-  if (!hops) return setPing(i, null, "выберите предыдущий сервер");
+  if (!hops) return setPing(i, null, "select the previous server");
   setPing(i, null, "…");
   let r;
   try {
@@ -145,12 +145,12 @@ function stepChanged(i) {
 function setCandBtn(i, busy) {
   const b = $(`#chain-cand-${i}`);
   b.disabled = busy;
-  b.textContent = busy ? "…" : "Пинг вариантов";
+  b.textContent = busy ? "…" : "Ping of options";
 }
 
 async function measureCandidates(i, quiet = false) {
   const prefix = stepHops(i, sel());
-  if (!prefix) return quiet ? undefined : toast("Сначала выберите предыдущий сервер", "error");
+  if (!prefix) return quiet ? undefined : toast("Select the previous server first", "error");
   const n = ++seqCand[i];
   const ids = [...$(SEL[i]).options].map((o) => o.value).filter(Boolean);
   setCandBtn(i, true);
@@ -173,7 +173,7 @@ async function measureCandidates(i, quiet = false) {
 // Delays of the variants of every step at once; a step whose previous one is not chosen is skipped.
 async function pingAll() {
   const skipped = KEYS.map((_, i) => i).filter((i) => i > 0 && !stepHops(i, sel()));
-  if (skipped.length) toast(`Шаг ${skipped.map((i) => i + 1).join(", ")} пропущен: сначала выберите предыдущий сервер`, "error");
+  if (skipped.length) toast(`Step ${skipped.map((i) => i + 1).join(", ")} skipped: select the previous server first`, "error");
   await Promise.all([0, 1, 2].filter((i) => !skipped.includes(i)).map((i) => measureCandidates(i, true)));
 }
 
@@ -187,9 +187,9 @@ function autoUi(busy, text = "") {
 
 async function autoPick() {
   const length = store.S.data.settings.max_chain || 2;
-  if (length < 2) return toast("Цепочки выключены: в настройках разрешите длину 2 или 3", "error");
+  if (length < 2) return toast("Chains are off: allow length 2 or 3 in settings", "error");
   const n = ++autoRun;
-  autoUi(true, "Подготовка…");
+  autoUi(true, "Preparing…");
   try {
     const r = await planAuto({
       servers: store.S.data.servers,
@@ -198,7 +198,7 @@ async function autoPick() {
       ping: pingChainCandidates,
       rng: Math.random,
       stale: () => n !== autoRun,
-      onStep: (k, of, count) => autoUi(true, `Шаг ${k} из ${of}: проверяю ${count} серверов…`),
+      onStep: (k, of, count) => autoUi(true, `Step ${k} of ${of}: checking ${count} servers…`),
     });
     if (!r) return;
     for (let k = 0; k < 3; k++) {
@@ -209,7 +209,7 @@ async function autoPick() {
     fillAll(r);
     drawPreview();
     stepChanged(0);
-    autoUi(false, "Подобрано: проверьте и нажмите «Создать»");
+    autoUi(false, "Selected: check and press “Create”");
   } catch (e) {
     if (n === autoRun) {
       autoUi(false, "");
@@ -245,7 +245,7 @@ export function initChains() {
   $("#chain-auto").addEventListener("click", autoPick);
   $("#chain-auto-cancel").addEventListener("click", () => {
     autoRun++;
-    autoUi(false, "Подбор отменён");
+    autoUi(false, "Selection cancelled");
   });
   $("#chain-create").addEventListener("click", async () => {
     const s = sel();
