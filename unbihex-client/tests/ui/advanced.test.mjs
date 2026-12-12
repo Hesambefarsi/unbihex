@@ -34,17 +34,17 @@ test("every number field is refused outside its range and accepted on its edges"
     const at = (v) => advancedProblem({ ...advancedDefaults().advanced, [f.key]: v });
     assert.equal(at(f.min), null, `${f.key} min`);
     assert.equal(at(f.max), null, `${f.key} max`);
-    assert.match(at(f.max + 1), /допустимо/, `${f.key} above`);
-    if (f.min > 0 && !f.zero) assert.match(at(f.min - 1), /допустимо/, `${f.key} below`);
-    assert.match(at(NaN), /целое/, `${f.key} blank`);
-    assert.match(at(1.5), /целое/, `${f.key} fraction`);
+    assert.match(at(f.max + 1), /allowed/, `${f.key} above`);
+    if (f.min > 0 && !f.zero) assert.match(at(f.min - 1), /allowed/, `${f.key} below`);
+    assert.match(at(NaN), /integer/, `${f.key} blank`);
+    assert.match(at(1.5), /integer/, `${f.key} fraction`);
   }
 });
 
 test("a zero socket buffer means the system decides", () => {
   const at = (v) => advancedProblem({ ...advancedDefaults().advanced, socket_buffer: v });
   assert.equal(at(0), null);
-  assert.match(at(1000), /допустимо от 0 или 65536/);
+  assert.match(at(1000), /allowed from 0 or 65536/);
 });
 
 test("the fake IP range must be an IPv4 network from /8 to /24", () => {
@@ -52,7 +52,7 @@ test("the fake IP range must be an IPv4 network from /8 to /24", () => {
   assert.equal(at("198.18.0.0/16"), null);
   assert.equal(at("198.18.0.0/24"), null);
   for (const bad of ["", "198.18.0.0", "198.18.0.0/25", "198.18.0.0/7", "300.1.1.1/16", "::1/64", "a.b.c.d/8"]) {
-    assert.match(at(bad), /IPv4-сеть/, bad);
+    assert.match(at(bad), /IPv4 network/, bad);
   }
 });
 
@@ -60,24 +60,24 @@ test("the interface name and the socket mark are checked", () => {
   const ok = { tun_name: "unbihex0", default_mark: null, config_patch: "" };
   assert.equal(topProblem(ok), null);
   assert.equal(topProblem({ ...ok, tun_name: "" }), null, "empty: the default name");
-  assert.match(topProblem({ ...ok, tun_name: "a".repeat(16) }), /15 символов/);
-  assert.match(topProblem({ ...ok, tun_name: "my tun" }), /15 символов/);
+  assert.match(topProblem({ ...ok, tun_name: "a".repeat(16) }), /15 characters/);
+  assert.match(topProblem({ ...ok, tun_name: "my tun" }), /15 characters/);
   assert.equal(topProblem({ ...ok, default_mark: 4294967295 }), null);
-  for (const m of [0, -1, 4294967296, 1.5, NaN]) assert.match(topProblem({ ...ok, default_mark: m }), /Метка/, String(m));
+  for (const m of [0, -1, 4294967296, 1.5, NaN]) assert.match(topProblem({ ...ok, default_mark: m }), /Socket mark/, String(m));
 });
 
 test("the config patch must be a small JSON object", () => {
   assert.equal(patchProblem(""), null);
   assert.equal(patchProblem("  \n"), null);
   assert.equal(patchProblem('{"limits":{"max_connections":100},"route":{"final":null}}'), null);
-  assert.match(patchProblem("{"), /неверный JSON/);
-  for (const bad of ["[1]", "null", "7", '"x"']) assert.match(patchProblem(bad), /JSON-объект/, bad);
-  assert.match(patchProblem(`{"a":"${"x".repeat(70000)}"}`), /больше 64 КиБ/);
+  assert.match(patchProblem("{"), /invalid JSON/);
+  for (const bad of ["[1]", "null", "7", '"x"']) assert.match(patchProblem(bad), /JSON object/, bad);
+  assert.match(patchProblem(`{"a":"${"x".repeat(70000)}"}`), /larger than 64 KiB/);
 });
 
 test("the tab is checked as a whole, the advanced values first", () => {
   const d = advancedDefaults();
-  assert.match(advancedSettingsProblem({ ...d, advanced: { ...d.advanced, tcp_idle_secs: 1 }, config_patch: "{" }), /Простой TCP/);
+  assert.match(advancedSettingsProblem({ ...d, advanced: { ...d.advanced, tcp_idle_secs: 1 }, config_patch: "{" }), /TCP idle/);
   assert.match(advancedSettingsProblem({ ...d, config_patch: "{" }), /JSON/);
 });
 
@@ -126,8 +126,8 @@ test("a typed probe address is http or https with a host and no login", () => {
 test("the pair of probe addresses names which one is wrong", () => {
   assert.equal(probeSettingsProblem(DEFAULT_PROBE_URL, ""), null);
   assert.equal(probeSettingsProblem(DEFAULT_PROBE_URL, "http://cp.cloudflare.com/generate_204"), null);
-  assert.match(probeSettingsProblem("nope", ""), /^Проверка связи/);
-  assert.match(probeSettingsProblem(DEFAULT_PROBE_URL, "nope"), /^Запасной адрес/);
+  assert.match(probeSettingsProblem("nope", ""), /^Connectivity check/);
+  assert.match(probeSettingsProblem(DEFAULT_PROBE_URL, "nope"), /^Fallback check address/);
 });
 
 test("a field is default when empty or equal to its default", async () => {
